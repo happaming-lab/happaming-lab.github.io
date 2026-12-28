@@ -1,0 +1,25 @@
+name: 유튜브 영상 목록 새로 고침
+on:
+  schedule:
+    - cron: '17 20,8 * * *' # 한국 시간 오전 5시 17분, 오후 5시 17분
+  workflow_dispatch:
+  push:
+    paths: [scripts/update_videos.py, .github/workflows/videos.yml]
+permissions:
+  contents: write
+concurrency: videos
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_videos.py
+      - run: |
+          git add videos.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '유튜브 영상 목록 새로 고침'
+          git pull --rebase
+          git push
