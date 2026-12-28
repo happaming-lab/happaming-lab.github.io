@@ -45,6 +45,7 @@ details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer
 details li{margin:8px 0}
 @media(max-width:480px){.next{grid-template-columns:1fr 128px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.again{justify-self:center;min-height:44px;margin-top:6px;padding:0 12px;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 .duo{padding-bottom:0}.duo .b{min-height:64px;font-size:19px}@media(min-width:600px){.duo{grid-template-columns:1fr 1fr}.duo .b{min-height:56px;font-size:17px}}
 /* 제주 글씨체 */
 :host{font-synthesis:none}
@@ -99,7 +100,7 @@ function field(p){return `<svg id="field" viewBox="0 0 360 262" role="img" aria-
 function mini(){const r=score(),L=r.lead;
 $('res').innerHTML=`<div class="rh"><div class="in"><p class="soft">맛보기로 본 나의 행복 농사는</p><h1 id="rt" tabindex="-1">${r.even?'사계절 농부':L.length>1?L.map(k=>T[k].n.replace(' 농부','')).join(',<br>')+' 농부':T[L[0]].n}</h1><p>${r.even?'네 가지가 고르게 자란 편입니다.':L.map(k=>NAME[k]).join(', ')+(L.length>1?' 성향이 나란히 높습니다.':' 성향이 가장 높습니다.')}</p></div><div class="in" style="padding-inline:0">${field(r.p)}</div></div>
 <section class="sec white"><div class="in"><h2>이럴 때 힘이 납니다</h2>${r.even?'<p>어느 한쪽으로 크게 기울지 않았습니다. 그날 필요한 것을 골라 실천하기 좋은 상태입니다.</p>':L.map(k=>`<p>${T[k].w}</p>`).join('')}</div></section>
-<section class="sec deep"><div class="in"><h2>그럼, 내가 먼저 실천하면 좋은 것은?</h2><p style="color:#d3e0d7">8문항으로는 큰 방향만 볼 수 있어 결과가 달라질 수 있습니다. 24문항 전체 테스트에서는 이런 것을 더 알려드립니다.</p><ul class="day"><li><b>네 가지 점수</b><span>어떤 성향이 얼마나 높은지</span></li><li><b>오늘 하나</b><span>먼저 해보면 좋은 작은 실천</span></li><li><b>아침 루틴</b><span>내 순서에 맞춘 도즈업 루틴</span></li></ul><div class="act" style="padding:0"><a class="b sun" href="${SITE}" target="_blank" rel="noopener">홈페이지에서 전체 테스트하기</a><button class="b line" id="re">맛보기 다시 하기</button></div></div></section>
+<section class="sec deep"><div class="in"><h2>그럼, 내가 먼저 실천하면 좋은 것은?</h2><p style="color:#d3e0d7">8문항으로는 큰 방향만 볼 수 있어 결과가 달라질 수 있습니다. 24문항 전체 테스트에서는 이런 것을 더 알려드립니다.</p><ul class="day"><li><b>네 가지 점수</b><span>어떤 성향이 얼마나 높은지</span></li><li><b>오늘 하나</b><span>먼저 해보면 좋은 작은 실천</span></li><li><b>아침 루틴</b><span>내 순서에 맞춘 도즈업 루틴</span></li></ul><div class="act" style="padding:0"><a class="b sun" href="${SITE}" target="_blank" rel="noopener">홈페이지에서 전체 테스트하기</a><a class="b line" href="https://happaming-lab.github.io/#topic-3" target="_blank" rel="noopener">도즈업 루틴 강연 보기</a><a class="b line" href="https://happaming-lab.github.io/#top" target="_blank" rel="noopener">홈페이지 더 둘러보기</a><button class="again" id="re">맛보기 다시 하기</button></div></div></section>
 <section class="sec white" style="padding:26px 0 34px"><div class="in"><p class="small soft" style="margin:0">응답 성향을 본 자기이해용 테스트이며, 호르몬 수치나 진단이 아닙니다. 우울, 불안, 중독으로 일상이 힘들다면 전문가 상담이 먼저입니다. 마음이 위급할 때는 자살예방 상담전화 109로 연락하세요.</p></div></section>`;
 show('res');$('rt').focus({preventScroll:true});$('re').onclick=()=>{show('start');$('go').focus({preventScroll:true})}}
 function result(){if(taste)return mini();const r=score(),L=r.lead,two=L.length>1,name=r.even?'사계절 농부':T[L[0]].n;
