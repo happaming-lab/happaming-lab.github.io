@@ -255,14 +255,17 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 // videos.json은 깃허브가 하루 두 번 유튜브 재생목록을 읽어 새로 고칩니다(scripts/update_videos.py).
 const load=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject());
 const ext=(a,u)=>{a.href=u;a.target='_blank';a.rel='noopener';return a};
-load('https://raw.githubusercontent.com/happaming-lab/happaming-lab.github.io/main/videos.json').catch(()=>load('videos.json')).then(d=>{for(const k in d){
+/* 목록을 미리 넣어 두어 화면이 밀리지 않게 하고, 새 목록이 있을 때만 바꿈 */
+const SEED={"lecture":{"list":"PLaANmETStZPRqfEkjVbmbwTrjOtNRLIa4","videos":[{"id":"_yOFMxm7hyE","title":"중독 먼저 끊으라는 말은 불행하라는 뜻입니다 | 중학생을 위한 중독 예방 강연"},{"id":"t5OUe0SGMk8","title":"세상에서 가장 좋은 중독 | 고등학생을 위한 중독 예방 강연"},{"id":"F1MTEzcc6g0","title":"나를 행복하게 하는 일을 찾고 몰입하는 법"},{"id":"ROT96N6FcRc","title":"원하는 삶을 사는W.A.N.T. 공식과 행운을 부르는 법"},{"id":"wHQqVziSkfQ","title":"이상한 사람이 더 행복합니다 | 중학생을 위한 중독 예방 강연"},{"id":"zci1FKIaL-8","title":"긍정심리학으로 본 '이상하게 행복한 사람들'의 비밀"}]},"happaming":{"list":"","videos":[]},"dad":{"list":"","videos":[]}};let now='';
+const draw=d=>{const j=JSON.stringify(d);if(j===now)return;now=j;for(const k in d){
 const box=document.getElementById('v-'+k),{list,videos}=d[k];if(!box||!videos.length)continue;
 const ul=document.createElement('ul');ul.className='vl';
 for(const v of videos){const a=ext(document.createElement('a'),'https://www.youtube.com/watch?v='+v.id),i=new Image(),s=document.createElement('span');i.loading='lazy';i.alt='';i.width=320;i.height=180;i.src='https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg';s.textContent=v.title;a.append(i,s);const li=document.createElement('li');li.append(a);ul.append(li)}
-box.hidden=false;box.querySelector('.soon').replaceWith(ul);
-const m=ext(document.createElement('a'),'https://www.youtube.com/playlist?list='+list);m.textContent='모두 보기';box.querySelector('.tt').append(m);
+box.hidden=false;box.querySelector('.soon,.vl').replaceWith(ul);
+box.querySelector('.tt a')?.remove();const m=ext(document.createElement('a'),'https://www.youtube.com/playlist?list='+list);m.textContent='모두 보기';box.querySelector('.tt').append(m);
 if(k==='dad'){const s=document.querySelector('#topic-12 .soon');if(s)s.innerHTML='<a href="#v-dad">시리즈 영상 보기</a>'}
-}}).catch(()=>{});
+}};
+draw(SEED);load('https://raw.githubusercontent.com/happaming-lab/happaming-lab.github.io/main/videos.json').catch(()=>load('videos.json')).then(draw).catch(()=>{});
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <script>(()=>{const D=[...document.querySelectorAll('.pf')],T=document.getElementById('team'),H=document.documentElement;let mine=0,Y=0,L='';
