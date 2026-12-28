@@ -64,7 +64,7 @@ h3{font-weight:400;font-size:21px}.one{font-family:'Haepaming Serif','Noto Serif
 
 <section id="res" hidden></section>`;
 const SITE='https://happaming-lab.github.io/#test', // 전체 테스트 주소
-YT='https://www.youtube.com/@wayner0403',LINK='https://litt.ly/happits';
+YT='https://www.youtube.com/@%ED%95%B4%ED%8C%8C%EB%B0%8D',LINK='https://litt.ly/happits';
 const SHARE='https://happaming-lab.github.io/taste/'; // 결과 글 끝에 붙는 주소
 const K=['D','O','S','E'],NAME={D:'도파민',O:'옥시토신',S:'세로토닌',E:'엔도르핀'};
 // [문항, 역채점 여부]. 원본의 기본 24문항. 옥시토신만 역문항이 없어 O4를 원본의 O7로 바꿈. S3과 E6은 2026-12-27에 새 문장으로 바꿈

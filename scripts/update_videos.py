@@ -1,7 +1,7 @@
 """유튜브 채널의 재생목록을 읽어 videos.json을 만듭니다. 읽지 못하면 예전 목록을 그대로 둡니다."""
 import json, re, sys, urllib.request
 
-CHANNEL = 'https://www.youtube.com/@wayner0403'
+CHANNEL = 'https://www.youtube.com/channel/UCh7sRUok7fbbHP2RL6AZHIw'  # @해파밍
 LIMIT = 6
 # 재생목록 번호를 알면 id, 아직 없으면 이름에 들어갈 말(match)로 찾습니다.
 GROUPS = [
