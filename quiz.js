@@ -63,7 +63,7 @@ h3{font-weight:400;font-size:21px}.one{font-family:'Haepaming Serif','Noto Serif
 <section id="start"><div class="in"><div class="logo"><img src="img/logo.webp" alt="">해파밍연구소</div>
 <h2 class="big">내 행복은<br>언제 잘 자랄까?</h2><p>도파민, 옥시토신, 세로토닌, 엔도르핀.<br>네 가지 행복호르몬으로 알아보는 내 성향</p></div>
 <div class="scene" aria-hidden="true"><svg viewBox="180 0 540 300" preserveAspectRatio="xMidYMax meet" style="overflow:visible"><g stroke="#e0b862" stroke-width="7" stroke-linecap="round" id="rays"></g><circle cx="450" cy="190" r="72" fill="#f0c36a"/><path d="M-1500 160H0C180 120 270 250 480 236S760 130 900 168H2400V301H-1500Z" fill="#b9cdb5"/><path d="M-1500 214H0C200 180 330 290 560 262S800 190 900 214H2400V301H-1500Z" fill="#7fa387"/><path d="M-1500 262H0C240 226 420 306 620 288S820 250 900 258H2400V301H-1500Z" fill="#1f3a2e"/><g fill="#1f3a2e" stroke="#1f3a2e" stroke-width="0"><path d="M262 226q6-30-2-58M330 246q-6-22 0-44M604 256q8-34 0-66M668 240q-4-20 2-40" fill="none" stroke-width="4"/><use href="#clover" transform="translate(260 168) scale(.85)"/><use href="#clover" transform="translate(330 202) scale(.6)"/><use href="#clover" transform="translate(604 190) scale(.95)"/><use href="#clover" transform="translate(670 200) scale(.6)"/></g></svg></div>
-<div class="go"><div class="in"><button class="b sun" id="go">테스트 시작하기</button><p>${taste?"8문항, 1분 남짓이면 됩니다.":"24문항, 천천히 답하셔도 됩니다."} ${taste?"가입이나 설치가 없고, 답변은 저장하거나 전송하지 않습니다.":"가입이나 설치가 없고, 답변은 전송하지 않습니다. 원하시면 점수만 이 기기에 남길 수 있습니다."} 진단이 아닌 자기이해용 테스트입니다.</p></div></div></section>
+<div class="go"><div class="in"><button class="b sun" id="go">테스트 시작하기</button><p>${taste?"8문항, 1분 남짓이면 됩니다.":"24문항, 천천히 답하셔도 됩니다."} ${taste?"가입이나 설치가 없고, 답변은 저장하거나 전송하지 않습니다.":"가입이나 설치가 없고, 답변은 전송하지 않습니다. 원하시면 점수만 이 기기에 남길 수 있습니다."} 진단이 아니라 나를 알아보는 테스트입니다.</p></div></div></section>
 <section class="sec leaf" id="mine" hidden></section>
 
 <section id="quiz" hidden><svg id="arc" viewBox="0 0 640 120" preserveAspectRatio="xMidYMax slice" height="120" style="height:120px" aria-hidden="true"><circle id="s" r="22" fill="#f0c36a"/><path d="M-700 96C-300 70-100 118 160 92S480 66 640 92S1100 110 1340 80V120H-700Z" fill="#7fa387"/><path d="M-700 110C-200 92 100 122 330 108S560 100 640 108S1100 118 1340 104V120H-700Z" fill="#4e7660"/></svg>
@@ -76,17 +76,17 @@ const SHARE='https://happaming-lab.github.io/taste/'; // 결과 글 끝에 붙�
 const K=['D','O','S','E'],NAME={D:'도파민',O:'옥시토신',S:'세로토닌',E:'엔도르핀'};
 // [문항, 역채점 여부]. 원본의 기본 24문항. 옥시토신만 역문항이 없어 O4를 원본의 O7로 바꿈. S3과 E6은 2026-12-27에 새 문장으로 바꿈
 const Q={
-D:[['새 프로젝트 시작이 큰 에너지를 준다.'],['목표 달성의 쾌감이 강한 편이다.'],['도전적 상황을 즐기는 편이다.'],['즉흥보다 장기성과에 더 끌린다.',1],['실패 후 재도전 의지가 높다.'],['경쟁 시 몰입이 더 잘 된다.']],
-O:[['친한 사람과 함께하면 에너지가 오른다.'],['도움이 필요하면 주저 없이 요청한다.'],['타인의 감정 변화에 민감한 편이다.'],['혼자가 더 편해 함께를 피한다.',1],['스킨십·포옹이 큰 위안이 된다.'],['약속과 신뢰가 관계의 핵심이다.']],
-S:[['규칙적인 생활이 마음을 편안하게 한다.'],['일정을 미리 정하면 안정감을 느낀다.'],['변화가 생겨도 내 생활 리듬을 지킨다.'],['정돈된 환경에서 집중이 더 잘 된다.'],['일상의 작은 반복에 만족을 느낀다.'],['즉흥적 변화를 즐기는 편이다.',1]],
-E:[['웃음이 많은 편이다.'],['힘들어도 긍정 포인트를 찾는다.'],['음악·운동이 기분을 끌어올린다.'],['분위기를 띄우는 일이 즐겁다.'],['즐거운 활동으로 스트레스를 푼다.'],['몸을 움직이는 일은 자꾸 미루게 된다.',1]]};
+D:[['새 프로젝트를 시작할 때 힘이 솟는다.'],['목표를 이루면 크게 기뻐하는 편이다.'],['어려운 일에 도전하기를 즐기는 편이다.'],['당장의 재미보다 먼 앞날의 성과에 더 끌린다.',1],['실패해도 다시 해보려는 마음이 크다.'],['경쟁할 때 더 깊이 몰입한다.']],
+O:[['친한 사람과 함께 있으면 기운이 난다.'],['도움이 필요하면 망설이지 않고 부탁한다.'],['다른 사람의 기분이 달라지면 금세 알아차리는 편이다.'],['혼자가 더 편해서 함께하는 자리를 피한다.',1],['누군가 안아 주거나 손을 잡아 주면 큰 위로가 된다.'],['사람 사이에서는 약속과 믿음이 가장 중요하다.']],
+S:[['규칙적으로 생활하면 마음이 편안하다.'],['일정을 미리 정해 두면 마음이 놓인다.'],['변화가 생겨도 내 생활 리듬을 지킨다.'],['주변이 정돈되어 있으면 집중이 더 잘된다.'],['날마다 되풀이하는 작은 일에서 만족을 느낀다.'],['갑작스러운 변화를 즐기는 편이다.',1]],
+E:[['잘 웃는 편이다.'],['힘들어도 좋은 점을 찾는다.'],['음악을 듣거나 운동을 하면 기분이 좋아진다.'],['분위기를 띄우는 일이 즐겁다.'],['즐거운 일을 하며 스트레스를 푼다.'],['몸을 움직이는 일은 자꾸 미루게 된다.',1]]};
 const ORD=['DOSE','SEDO','OSED','EDOS','SOED','DESO'],LIST=(taste?ORD.slice(0,2):ORD).flatMap((r,i)=>[...r].map(h=>({h,t:Q[h][i][0],r:Q[h][i][1]})));
 const LAB=['매우 그렇다','대체로 그렇다','보통이다','대체로 아니다','전혀 아니다'];
 const T={
-D:{n:'씨 뿌리는 농부',w:'목표와 새로운 도전 앞에서 힘이 모이는 편입니다. 아직 아무것도 없는 밭에서도 먼저 씨앗을 꺼내 드는 분입니다.',g:['목표 앞에서 집중력이 높습니다','새로운 아이디어가 잘 떠오릅니다','해냈을 때 큰 기쁨을 느낍니다'],c:['성과를 이룬 뒤 허전함이 되풀이되나요?','쉬어야 한다는 신호를 지나치고 있나요?'],l:'목표를 세우고 작게 해내는 경험을 늘려보면 좋겠습니다.',a:'오늘 끝낼 수 있는 작은 일 하나를 적고, 해낸 뒤 줄을 그어보세요.',m:'오늘 할 일 하나를 적기'},
-O:{n:'함께 가꾸는 농부',w:'사람과의 연결과 신뢰 속에서 힘이 모이는 편입니다. 혼자 거두는 풍년보다 함께 나누는 한 끼가 더 반가운 분입니다.',g:['신뢰를 쌓는 일이 자연스럽습니다','상대의 마음을 잘 헤아립니다','함께하는 사람들을 하나로 묶습니다'],c:['싫다는 말이 필요한데도 참고 있나요?','혼자만의 시간이 사라지지는 않았나요?'],l:'마음을 나누는 시간을 조금 늘려보면 좋겠습니다.',a:'고마운 사람 한 분께 “덕분에 고마웠습니다” 한 줄을 보내보세요.',m:'가족에게 먼저 인사하기'},
-S:{n:'밭을 지키는 농부',w:'안정된 리듬과 예측할 수 있는 일상에서 힘이 모이는 편입니다. 날마다 같은 시간에 밭을 돌보는 꾸준함을 지닌 분입니다.',g:['정한 일을 꾸준히 이어갑니다','자기관리가 튼튼합니다','미리 준비해 흔들림을 줄입니다'],c:['계획이 바뀌면 지나치게 긴장하나요?','쉬는 일마저 계획에 얽매이나요?'],l:'수면, 식사, 햇빛 같은 하루의 기본 리듬을 살펴보면 좋겠습니다.',a:'오늘 밤 잠자리에 들 시간을 정하고, 내일 아침 햇빛을 보며 10분만 걸어보세요.',m:'창을 열고 아침 햇빛 보기'},
-E:{n:'흥을 돋우는 농부',w:'즐거움과 몸을 움직이는 활동에서 힘이 모이는 편입니다. 고된 밭일에도 노래 한 자락을 얹을 줄 아는 분입니다.',g:['주변 분위기를 밝게 만듭니다','힘든 일에서도 좋은 점을 찾습니다','즐거움으로 다시 일어섭니다'],c:['중요한 일을 농담으로 넘기고 있나요?','피곤한데도 활동을 이어가고 있나요?'],l:'몸을 움직이고 웃는 시간을 늘려보면 좋겠습니다.',a:'좋아하는 노래 한 곡을 틀고, 끝날 때까지 가볍게 몸을 움직여보세요.',m:'노래 한 곡에 몸 풀기'}};
+D:{n:'씨 뿌리는 농부',w:'목표가 생기거나 새로운 일에 도전할 때 힘이 나는 편입니다. 아직 아무것도 없는 밭에서도 먼저 씨앗을 꺼내 드는 분입니다.',g:['목표가 있으면 집중을 잘합니다','새로운 아이디어가 잘 떠오릅니다','해냈을 때 큰 기쁨을 느낍니다'],c:['일을 이루고 나면 자꾸 허전해지나요?','쉬어야 한다는 신호를 지나치고 있나요?'],l:'목표를 작게 세우고 하나씩 해내 보시면 좋겠습니다.',a:'오늘 끝낼 수 있는 작은 일 하나를 적고, 해낸 뒤 줄을 그어보세요.',m:'오늘 할 일 하나를 적기'},
+O:{n:'함께 가꾸는 농부',w:'믿는 사람들과 함께할 때 힘이 나는 편입니다. 혼자 거두는 풍년보다 함께 나누는 한 끼가 더 반가운 분입니다.',g:['사람들과 쉽게 믿음을 쌓습니다','상대의 마음을 잘 헤아립니다','함께하는 사람들을 하나로 묶습니다'],c:['싫다는 말이 필요한데도 참고 있나요?','혼자 쉴 시간이 너무 없지는 않나요?'],l:'마음을 나누는 시간을 조금 늘려보면 좋겠습니다.',a:'고마운 사람 한 분께 “덕분에 고마웠습니다” 한 줄을 보내보세요.',m:'가족에게 먼저 인사하기'},
+S:{n:'밭을 지키는 농부',w:'하루하루가 고르고 편안하게 흘러갈 때 힘이 나는 편입니다. 날마다 같은 시간에 밭을 돌보는 꾸준함을 지닌 분입니다.',g:['정한 일을 꾸준히 이어갑니다','스스로를 잘 관리합니다','미리 준비해 잘 흔들리지 않습니다'],c:['계획이 바뀌면 지나치게 긴장하나요?','쉴 때도 계획에 얽매이나요?'],l:'잘 자고, 잘 먹고, 햇빛을 보는지 하루의 기본부터 살펴보시면 좋겠습니다.',a:'오늘 밤 잠자리에 들 시간을 정하고, 내일 아침 햇빛을 보며 10분만 걸어보세요.',m:'창을 열고 아침 햇빛 보기'},
+E:{n:'흥을 돋우는 농부',w:'즐겁게 웃고 몸을 움직일 때 힘이 나는 편입니다. 고된 밭일에도 노래 한 자락을 얹을 줄 아는 분입니다.',g:['주변 분위기를 밝게 만듭니다','힘든 일에서도 좋은 점을 찾습니다','즐거운 일로 기운을 되찾습니다'],c:['중요한 일을 농담으로 넘기고 있나요?','피곤한데도 활동을 이어가고 있나요?'],l:'몸을 움직이고 웃는 시간을 늘려보면 좋겠습니다.',a:'좋아하는 노래 한 곡을 틀고, 끝날 때까지 가볍게 몸을 움직여보세요.',m:'노래 한 곡에 몸 풀기'}};
 const TIP={D:'이유와 목표를 먼저 말하고, 해낸 일은 바로 칭찬해 주세요.',O:'안부를 먼저 묻고, 부탁과 고마움은 구체적으로 표현해 주세요.',S:'바뀌는 일은 미리 알리고, 약속한 시간을 지켜 주세요.',E:'함께 웃되, 중요한 이야기를 할 때는 차분한 자리를 마련해 주세요.'};
 let i=0,A=[],lock=false;
 // 내 점수 남기기(24문항만): 점수와 날짜를 비밀번호로 잠가 이 기기에만 둔다. 밖으로 보내지 않고, 비밀번호는 저장하지 않는다
@@ -109,7 +109,7 @@ const x=el.querySelector('[data-del]');x.onclick=()=>{if(!x.dataset.sure){x.data
 const make=async pw=>{const v=boxes(),g=n=>f.querySelector(`[name=${n}]`)?.value||'',l={age:g('age'),sex:g('sex'),list:[{t:Date.now(),p}]};v.push(await seal(pw,l));put(v);done(l,v.length-1,'1주 뒤와 4주 뒤에 QR을 다시 찍고 테스트해 보세요. 같은 비밀번호로 열립니다.')};
 f.onsubmit=async e=>{e.preventDefault();const pw=inp.value.trim(),go=f.querySelector('button');if(pw.length<4){st.textContent='4자리 이상 넣어 주세요.';return}go.disabled=true;st.textContent='확인하고 있습니다.';
 try{const got=await open(pw);
-if(got){const L=got.rec.list;if(p){L.push({t:Date.now(),p});if(L.length>30)L.splice(1,1);const v=boxes();v[got.at]=await seal(pw,got.rec);put(v)}done(got.rec,got.at,L.length>1?'응답 성향 점수입니다. 호르몬 수치를 잰 결과가 아닙니다.':'다시 테스트하면 이 점수와 나란히 볼 수 있습니다.')}
+if(got){const L=got.rec.list;if(p){L.push({t:Date.now(),p});if(L.length>30)L.splice(1,1);const v=boxes();v[got.at]=await seal(pw,got.rec);put(v)}done(got.rec,got.at,L.length>1?'답하신 내용으로 본 성향 점수이며, 호르몬을 잰 수치가 아닙니다.':'다시 테스트하면 이 점수와 나란히 볼 수 있습니다.')}
 else if(!had&&p)await make(pw);
 else{st.innerHTML='맞는 기록이 없습니다. 비밀번호를 다시 확인해 주세요.'+(p?' <button type="button" class="tx" data-new>이 비밀번호로 새로 남기기</button>':'');const n=st.querySelector('[data-new]');if(n)n.onclick=()=>{if(!f.querySelector('.two')){f.insertAdjacentHTML('afterbegin',who());n.textContent='고른 뒤 여기를 눌러 남기기';return}make(pw).catch(bad)}}}catch{bad()}go.disabled=false};
 const bad=()=>{st.textContent='이 화면에서는 점수를 저장할 수 없습니다. 점수를 종이에 적어 두세요.'}}
@@ -130,14 +130,14 @@ function mini(){const r=score(),L=r.lead;
 $('res').innerHTML=`<div class="rh"><div class="in"><p class="soft">맛보기로 본 나의 행복 농사는</p><h1 id="rt" tabindex="-1">${r.even?'사계절 농부':L.length>1?L.map(k=>T[k].n.replace(' 농부','')).join(',<br>')+' 농부':T[L[0]].n}</h1><p>${r.even?'네 가지가 고르게 자란 편입니다.':L.map(k=>NAME[k]).join(', ')+(L.length>1?' 성향이 나란히 높습니다.':' 성향이 가장 높습니다.')}</p></div><div class="in" style="padding-inline:0">${field(r.p)}</div></div>
 <section class="sec white"><div class="in"><h2>이럴 때 힘이 납니다</h2>${r.even?'<p>어느 한쪽으로 크게 기울지 않았습니다. 그날 필요한 것을 골라 실천하기 좋은 상태입니다.</p>':L.map(k=>`<p>${T[k].w}</p>`).join('')}</div></section>
 <section class="sec deep"><div class="in"><h2>그럼, 내가 먼저 실천하면 좋은 것은?</h2><p style="color:#d3e0d7">8문항으로는 큰 방향만 볼 수 있어 결과가 달라질 수 있습니다. 24문항 전체 테스트에서는 이런 것을 더 알려드립니다.</p><ul class="day"><li><b>네 가지 점수</b><span>어떤 성향이 얼마나 높은지</span></li><li><b>오늘 하나</b><span>먼저 해보면 좋은 작은 실천</span></li><li><b>아침 루틴</b><span>내 순서에 맞춘 도즈업 루틴</span></li></ul><div class="act" style="padding:0"><a class="b sun" href="${SITE}" target="_blank" rel="noopener">홈페이지에서 전체 테스트하기</a><a class="b line" href="https://happaming-lab.github.io/#topic-3" target="_blank" rel="noopener">도즈업 루틴 강연 보기</a><a class="b line" href="https://happaming-lab.github.io/#top" target="_blank" rel="noopener">홈페이지 더 둘러보기</a><button class="again" id="re">맛보기 다시 하기</button></div></div></section>
-<section class="sec white" style="padding:26px 0 34px"><div class="in"><p class="small soft" style="margin:0">응답 성향을 본 자기이해용 테스트이며, 호르몬 수치나 진단이 아닙니다. 우울, 불안, 중독으로 일상이 힘들다면 전문가 상담이 먼저입니다. 마음이 위급할 때는 자살예방 상담전화 109로 연락하세요.</p></div></section>`;
+<section class="sec white" style="padding:26px 0 34px"><div class="in"><p class="small soft" style="margin:0">답하신 내용으로 성향을 알아보는 테스트이며, 호르몬을 잰 수치나 진단이 아닙니다. 우울, 불안, 중독으로 일상이 힘들다면 전문가 상담이 먼저입니다. 마음이 위급할 때는 자살예방 상담전화 109로 연락하세요.</p></div></section>`;
 show('res');$('rt').focus({preventScroll:true});$('re').onclick=()=>{show('start');$('go').focus({preventScroll:true})}}
 function result(){if(taste)return mini();const r=score(),L=r.lead,two=L.length>1,name=r.even?'사계절 농부':T[L[0]].n;
 const names=L.map(k=>NAME[k]).join(', '),low=r.low,todo=low[0];
 const head=r.even?'네 가지가 고르게 자란 편입니다.':two?`${names} 성향이 나란히 높습니다.`:`${NAME[L[0]]} 성향이 가장 높습니다.`;
 const day=[...K].sort((a,b)=>low.includes(b)-low.includes(a));
 $('res').innerHTML=`<div class="rh"><div class="in"><p class="soft">나의 행복 농사는</p><h1 id="rt" tabindex="-1">${two?L.map(k=>T[k].n.replace(' 농부','')).join(',<br>')+' 농부':name}</h1><p>${head}</p></div><div class="in" style="padding-inline:0">${field(r.p)}</div></div>
-<section class="deep" style="padding:0 0 26px"><div class="in"><p class="small" style="color:#d3e0d7">점수는 100점 만점의 응답 성향입니다. 몸속 호르몬 수치를 잰 결과가 아닙니다.</p></div></section>
+<section class="deep" style="padding:0 0 26px"><div class="in"><p class="small" style="color:#d3e0d7">답하신 내용으로 본 성향 점수이며, 100점이 만점입니다. 몸속 호르몬을 잰 수치가 아닙니다.</p></div></section>
 ${boxes().length?'<section class="sec leaf" id="keep"></section>':''}<section class="sec white"><div class="in"><h2>이럴 때 힘이 납니다</h2>${r.even?'<p>어느 한쪽으로 크게 기울지 않았습니다. 계절에 맞춰 할 일을 바꾸는 농부처럼, 그날 필요한 것을 골라 실천하기 좋은 상태입니다.</p>':L.map(k=>`${two?`<h3 style="color:var(--${k})">${NAME[k]}</h3>`:''}<p>${T[k].w}</p><ul class="li" style="margin-top:14px">${T[k].g.slice(0,two?2:3).map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')+`<h3>잠깐 돌아볼 질문</h3><ul class="li">${L.map(k=>T[k].c.slice(0,two?1:2).map(x=>`<li>${x}</li>`).join('')).join('')}</ul>`}</div></section>
 <section class="sec leaf"><div class="in"><h2>오늘 하나만 해본다면</h2>${r.even?`<p class="one" style="margin-top:16px">오늘 가장 마음이 가는 한 가지를 아래 루틴에서 골라보세요.</p>`:`<p class="one" style="margin-top:16px">${T[todo].a}</p><p>${low.map(k=>NAME[k]).join(', ')} 점수가 상대적으로 낮았습니다. ${T[todo].l} 점수가 낮다고 해서 호르몬이 부족하다는 뜻은 아닙니다.</p>`}</div></section>
 <section class="sec deep"><div class="in"><h2>나의 아침 도즈업 루틴</h2><p style="color:#d3e0d7">${r.even?'':'먼저 실천하면 좋은 것부터 놓았습니다. '}네 가지를 모두 하지 않아도 됩니다. 하나가 익숙해지면 다음을 더해보세요.</p><ul class="day">${day.map(k=>`<li><b>${NAME[k]}</b><span>${T[k].m}</span></li>`).join('')}</ul></div></section>
@@ -150,7 +150,7 @@ ${boxes().length?'<section class="sec leaf" id="keep"></section>':''}<section cl
 ${boxes().length?'':'<section class="sec leaf" id="keep"></section>'}<section class="sec deep" id="more"><div class="in"><p class="one">내게 필요한 행복호르몬, 아침 습관으로 깨워 보세요.</p><div class="act duo"><a class="b sun" href="#topic-3">도즈업 루틴 강연 보기</a><a class="b line" href="#top">홈페이지 더 둘러보기</a></div></div></section>`;
 show('res');mine($('keep'),r.p);$('rt').focus({preventScroll:true});
 $('re').onclick=()=>{show('start');$('go').focus({preventScroll:true})};
-const txt=`나의 행복 농사는 “${$('rt').innerText.replace(/\n/g,' ')}”\n${K.map(k=>NAME[k]+' 성향 '+r.p[k]).join(' · ')}\n응답 성향 점수이며 호르몬 수치가 아닙니다.\n해파밍연구소 행복호르몬 테스트${SHARE?'\n'+SHARE:''}`;
+const txt=`나의 행복 농사는 “${$('rt').innerText.replace(/\n/g,' ')}”\n${K.map(k=>NAME[k]+' 성향 '+r.p[k]).join(' · ')}\n답한 내용으로 본 성향 점수이며, 호르몬을 잰 수치가 아닙니다.\n해파밍연구소 행복호르몬 테스트${SHARE?'\n'+SHARE:''}`;
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('st').textContent='복사했습니다. 카카오톡이나 문자에 붙여 넣어 보세요.'}catch{$('st').textContent='복사되지 않았습니다. 화면을 캡처해 나눠 주세요.'}}}
 if(!taste)mine($('mine'));
 }
