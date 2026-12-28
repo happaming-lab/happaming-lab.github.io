@@ -45,6 +45,7 @@ details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer
 details li{margin:8px 0}
 @media(max-width:480px){.next{grid-template-columns:1fr 128px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.duo{padding-bottom:0}.duo .b{min-height:64px;font-size:19px}@media(min-width:600px){.duo{grid-template-columns:1fr 1fr}.duo .b{min-height:56px;font-size:17px}}
 /* 제주 글씨체 */
 :host{font-synthesis:none}
 h1,h2,.big,.logo{font-family:'Haepaming Sans','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0}
@@ -115,7 +116,8 @@ $('res').innerHTML=`<div class="rh"><div class="in"><p class="soft">나의 행�
 <details><summary>안전하게 실천하기</summary><ul><li>운동 중 가슴 통증이나 심한 숨참이 있으면 바로 멈추세요.</li><li>지병이 있거나 약을 드신다면 격한 운동을 시작하기 전에 의사나 약사와 상의하세요.</li><li>술이나 수면제를 오래 써 왔다면 갑자기 끊지 말고 전문가와 먼저 상의하세요.</li></ul></details>
 <details><summary>배경이 된 연구</summary><p class="small">유형 설명의 배경 연구입니다. 이 문항은 검증된 심리척도가 아니며, 아래 연구가 특정 행동이 특정 호르몬을 올린다고 증명한 것도 아닙니다.</p><ul class="small"><li><b>도파민</b> Schultz 등(Science, 1997), Berridge·Robinson(Brain Res Rev, 1998), Wise(Nat Rev Neurosci, 2004)</li><li><b>옥시토신</b> Heinrichs 등(Biol Psychiatry, 2003), Kosfeld 등(Nature, 2005), Carter(Annu Rev Psychol, 2014). 앞의 두 연구는 옥시토신을 코에 뿌린 실험이며, 포옹이나 인사의 효과를 잰 것이 아닙니다. 신뢰 실험은 이후 대규모 재현 연구에서 같은 효과가 확인되지 않았습니다(Declerck 등, Nat Hum Behav, 2020).</li><li><b>세로토닌</b> Cools 등(Trends Cogn Sci, 2008), Harmer 등(Br J Psychiatry, 2009), Crockett 등(PNAS, 2010). 이 연구들은 위협 반응, 정서 처리, 도덕 판단을 다루었습니다. ‘규칙적인 일상’이라는 유형 이름은 이해를 돕기 위한 비유입니다.</li><li><b>엔도르핀</b> Boecker 등(Cereb Cortex, 2008), Dunbar 등(Proc R Soc B, 2012). 63명 연구에서는 오피오이드를 막아도 달리기 뒤의 좋은 기분이 유지되어, 엔도카나비노이드가 더 유력한 후보로 꼽힙니다(Siebers 등, Psychoneuroendocrinology, 2021).</li></ul></details>
 <p class="small soft" style="margin-top:22px">이 결과는 진단이 아닙니다. 우울, 불안, 중독으로 일상이 힘들다면 전문가 상담이 먼저입니다. 마음이 위급할 때는 자살예방 상담전화 109로 연락하세요.</p>
-<div class="act" style="padding:0"><button class="b line" id="cp">결과 글 복사하기</button><button class="b line" id="re">다시 해보기</button></div><p id="st" role="status" class="small"></p></div></section>`;
+<div class="act" style="padding:0"><button class="b line" id="cp">결과 글 복사하기</button><button class="b line" id="re">다시 해보기</button></div><p id="st" role="status" class="small"></p></div></section>
+<section class="sec deep" id="more"><div class="in"><p class="one">내게 필요한 행복호르몬, 아침 습관으로 깨워 보세요.</p><div class="act duo"><a class="b sun" href="#lecture">도즈업 루틴 강연 보기</a><a class="b line" href="#top">홈페이지 더 둘러보기</a></div></div></section>`;
 show('res');$('rt').focus({preventScroll:true});
 $('re').onclick=()=>{show('start');$('go').focus({preventScroll:true})};
 const txt=`나의 행복 농사는 “${$('rt').innerText.replace(/\n/g,' ')}”\n${K.map(k=>NAME[k]+' 성향 '+r.p[k]).join(' · ')}\n응답 성향 점수이며 호르몬 수치가 아닙니다.\n해파밍연구소 행복호르몬 테스트${SHARE?'\n'+SHARE:''}`;
