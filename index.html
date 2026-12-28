@@ -246,7 +246,7 @@ $('out').textContent=`[해파밍연구소 ${v('kind')} 문의]\n기관/성함: $
 $('send').href='mailto:'+EMAIL+'?subject='+encodeURIComponent(`[해파밍연구소 ${v('kind')} 문의] ${v('who')}`)+'&body='+encodeURIComponent($('out').textContent.replace(/\n/g,'\r\n'));
 $('out').hidden=$('copy').hidden=$('send').hidden=false;$('st').textContent='문의 글이 만들어졌습니다. 아직 보내지는 않았습니다. 메일 창이 열리지 않으면 복사해서 보내주세요.'});
 document.querySelectorAll('[data-g]').forEach(a=>a.addEventListener('click',()=>{$('aud').value=a.dataset.g;$('aud').dispatchEvent(new Event('input',{bubbles:true}))}));
-{const p=new URLSearchParams(location.search).get('p');if(p){$('kind').value='도즈업 루틴 워크숍';if(['온전한 도즈업','내게 주는 선물','말이 통하는 팀','활력 충전','제주를 만나는 시간','다 함께 큰 잔치'].includes(p)&&!$('what').value)$('what').value='관심 프로그램: '+p+'\n';$('st').textContent=p==='1'?'워크숍 문의로 담았습니다.':'고르신 프로그램을 문의서에 담았습니다.';let on=1;const o=new ResizeObserver(()=>on&&$('contact').scrollIntoView({behavior:'instant'})),z=()=>{on=0;o.disconnect()};o.observe(document.body);['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,z,{once:true,passive:true}));setTimeout(z,5000)}}
+{const p=new URLSearchParams(location.search).get('p');if(p){$('kind').value='도즈업 루틴 워크숍';if(['온전한 도즈업','내게 주는 선물','말이 통하는 팀','활력 충전','제주를 만나는 시간','다 함께 큰 잔치'].includes(p)&&!$('what').value)$('what').value='관심 프로그램: '+p+'\n';$('st').textContent=p==='1'?'워크숍 문의로 담았습니다.':'고르신 프로그램을 문의서에 담았습니다.'}}
 document.querySelectorAll('[data-k]').forEach(a=>a.addEventListener('click',()=>{$('kind').value=a.dataset.k;$('topic').selectedIndex=0;$('kind').dispatchEvent(new Event('input',{bubbles:true}));$('st').textContent='워크숍 문의로 담았습니다.';const p=a.dataset.p,w=$('what');if(p){w.value='관심 프로그램: '+p+'\n'+w.value.replace(/^관심 프로그램: .*\n?/,'');w.dispatchEvent(new Event('input',{bubbles:true}));$('st').textContent='고르신 프로그램을 문의서에 담았습니다.'}}));
 document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',()=>{$('topic').selectedIndex=+a.dataset.t+1;$('kind').selectedIndex=0;$('topic').dispatchEvent(new Event('input',{bubbles:true}));$('st').textContent='고르신 주제를 문의서에 담았습니다.'}));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('st').textContent='복사했습니다. 메일에 붙여 넣어 보내주세요.'}catch{$('st').textContent='복사되지 않았습니다. 아래 글을 길게 눌러 직접 복사해 주세요.'}});
@@ -278,4 +278,11 @@ d.addEventListener('touchend',e=>{const a=e.changedTouches[0].clientX-x,b=e.chan
 d.addEventListener('cancel',e=>{e.preventDefault();out()});d.querySelector('.x').onclick=out;d.addEventListener('click',e=>{if(e.target===d)out()});
 d.querySelectorAll('.pc .act a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();mine=0;go('#team',0);location.hash=a.hash}))});
 addEventListener('popstate',show);addEventListener('hashchange',show);show()})()</script>
+<script>/* 뒤늦게 뜨는 그림이나 영상에 밀려도 고른 자리에 멈추게 함 */
+(()=>{let t,end=0;const root=document.documentElement,pad=e=>parseFloat(getComputedStyle(root).scrollPaddingTop)+(parseFloat(getComputedStyle(e).scrollMarginTop)||0),
+fix=()=>{if(!t||Date.now()>end||document.querySelector('dialog[open]'))return;const d=t.getBoundingClientRect().top-pad(t),max=root.scrollHeight-innerHeight-scrollY;if(Math.abs(d)>3&&!(d>0&&max<2))t.scrollIntoView({behavior:'instant'})},
+aim=()=>{const h=location.hash.slice(1);t=/^(test|top|with-.*)?$/.test(h)?null:document.getElementById(h);if(!t)return;end=Date.now()+6000;setTimeout(fix,1300)};
+let last=0,y=-1;new ResizeObserver(()=>{clearTimeout(last);last=setTimeout(function w(){if(scrollY!==y){y=scrollY;last=setTimeout(w,120)}else fix()},120)}).observe(document.body);
+for(const e of['wheel','touchstart','keydown','mousedown'])addEventListener(e,()=>{t=null},{passive:true,capture:true});
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))setTimeout(aim)});addEventListener('hashchange',aim);aim()})()</script>
 </body></html>
