@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>해파밍연구소</title>
+<meta name="description" content="약사이자 심리상담사, 행복실천가 오원식의 해파밍연구소입니다. 행복호르몬 테스트, 저서, 강연 안내를 만나보세요.">
+<link rel="canonical" href="https://happaming-lab.github.io/"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="해파밍연구소"><meta property="og:description" content="약사이자 심리상담사, 행복실천가 오원식의 해파밍연구소입니다. 행복호르몬 테스트, 저서, 강연 안내를 만나보세요."><meta property="og:url" content="https://happaming-lab.github.io/"><meta property="og:image" content="https://happaming-lab.github.io/img/share.jpg"><meta property="og:locale" content="ko_KR">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&amp;family=Noto+Serif+KR&amp;display=swap">
+<style>
+/* 제주고딕, 제주명조에서 필요한 글자만 담은 글꼴 (OFL, font/OFL.txt) */
+@font-face{font-family:'Haepaming Sans';src:url(font/gothic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Haepaming Serif';src:url(font/myeongjo.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;--ink:#1b3429;--soft:#4a5d53;--deep:#1f3a2e;--hill:#4e7660;--leaf:#e2e9dc;--sky:#f6f4f0;--sun:#c58b2a;--line:#cfd9cf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 'Haepaming Sans','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+#test{scroll-margin-top:112px}img{display:block;max-width:100%;height:auto}[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.28}
+h1{font-size:clamp(23px,4.4vw,46px)}h2{font-size:clamp(26px,3.6vw,40px)}h3{font-size:21px;line-height:1.4}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.in{max-width:1160px;margin:auto}
+.band{padding:clamp(52px,7vw,96px) max(5vw,20px)}
+.lead{max-width:40em;margin-top:14px;color:var(--soft);font-size:18px}
+header{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:1px solid var(--line);padding:0 max(5vw,20px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.logo img{width:42px;height:42px;border-radius:50%}
+nav{display:flex;gap:4px}
+nav a{padding:10px 12px;font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{background:var(--sky)}
+.hero img{width:100%;height:auto;max-height:600px;object-fit:cover;object-position:50% 60%}
+.say{background:var(--deep);color:#fff;padding-block:clamp(36px,4.5vw,60px)}
+.say .in{display:grid;grid-template-columns:1.35fr 1fr;gap:28px 56px;align-items:center}
+.say p{color:#dfe9e2;font-size:18px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:2px solid var(--deep);border-radius:8px;background:var(--deep);color:#fff;font:700 16px/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.b.sun{background:#f0c36a;border-color:#f0c36a;color:#1b3429}
+.b.line{background:none;border-color:currentColor;color:inherit}
+.farm{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:4px solid var(--hill)}
+.farm li{padding:22px 24px 0 0}
+ul,ol{list-style:none;padding:0}
+.farm h3{color:var(--deep)}.farm p,.dose dd,.prog p{color:var(--soft);font-size:16px}
+.leaf{background:var(--leaf)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin-top:36px}
+.two li{padding:12px 0;border-bottom:1px solid #b9c9b8;font-weight:500}
+.two p{margin:10px 0 16px}
+.curve{width:100%;height:auto;margin-top:28px;overflow:visible}
+.curve path{fill:none;stroke-linecap:round}
+.cap{display:flex;justify-content:space-between;gap:16px;font-size:15px;font-weight:700}
+small,.note{font-size:14px;color:var(--soft);line-height:1.7}
+.note{margin-top:32px;max-width:60em}
+.dose{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 28px;margin-top:36px}
+.dose b{display:block;font-size:52px;line-height:1;font-weight:800;color:#f0c36a}
+.dose dt{font-weight:700;font-size:20px;margin-top:10px}
+.hill{background:var(--deep);color:#fff}.hill .lead,.hill dd,.hill .note{color:#d3e0d7}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:44px 56px;margin-top:40px}
+.book{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:26px;align-items:start}
+.book img{width:100%;border-radius:3px;box-shadow:0 10px 24px #1b342940}
+.book p{margin-top:10px}
+.me{background:var(--sky)}
+.me .top{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:32px 64px;align-items:end}
+.me img{mix-blend-mode:multiply}
+.me .txt{align-self:center;padding-block:clamp(52px,7vw,96px)}
+.me .txt p{margin-top:16px}
+.me.band{padding-top:0}
+.cv{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 44px;border-top:4px solid var(--hill);padding-top:28px}
+.cv li{padding:5px 0;font-size:16px;color:var(--soft)}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 44px;margin-top:36px}
+.prog b{display:block;font-size:34px;font-weight:800;line-height:1.2;color:var(--hill)}
+.lec{display:grid;grid-template-columns:1.2fr 1fr;gap:36px 64px;margin-top:52px}
+.lec li{padding:11px 0;border-bottom:1px solid var(--line);font-weight:500}
+.lec dt{font-weight:700;margin-top:18px}.lec dd{color:var(--soft);font-size:16px}
+.yt{background:#f0c36a}.yt .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.yt.band{padding-block:40px}
+.ask{display:grid;grid-template-columns:1.4fr minmax(0,360px);gap:32px 64px;align-items:end}
+.ask img{mix-blend-mode:multiply}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+label{font-weight:700;font-size:15px}
+input,select,textarea{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid #7d9184;border-radius:6px;background:#fff;color:var(--ink);font:16px/1.5 inherit;font-family:inherit}
+.w{grid-column:1/-1}#out{white-space:pre-wrap;background:#fff;padding:16px;border-radius:6px;font-size:15px;user-select:all}
+footer{background:var(--deep);color:#dfe9e2;padding:36px max(5vw,20px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+@media(max-width:900px){
+.say .in,.two,.books,.lec,.ask{grid-template-columns:minmax(0,1fr)}
+.farm,.dose{grid-template-columns:1fr 1fr}.cv,.prog{grid-template-columns:minmax(0,1fr)}
+header .in{flex-wrap:wrap;padding:8px 0 0;gap:0}nav{overflow-x:auto;width:100%;margin-inline:-12px}
+html{scroll-padding-top:112px}
+.me .top{grid-template-columns:minmax(0,1fr)}.me .txt{padding-bottom:0}.me .top img{order:2;width:min(340px,86%);margin:auto}
+.ask img{width:min(300px,80%);margin:auto}.ask.band,.leaf.end{padding-bottom:0}}
+@media(max-width:520px){body{font-size:16.5px}nav a{padding:10px 9px;font-size:15.5px}.book{grid-template-columns:120px 1fr;gap:18px}form{grid-template-columns:minmax(0,1fr)}.hide{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 제주 글씨체: 제목과 본문 고딕, 마음을 전하는 글 명조. 굵기가 하나뿐이라 가짜 굵은 글씨는 끔 */
+body{font-synthesis:none}
+h1,h2,.prog b,.dose b,.logo{font-family:'Haepaming Sans','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:0}
+h1{font-size:clamp(22px,3.1vw,42px);line-height:1.45}h2{font-size:clamp(26px,3.5vw,40px);line-height:1.4}h1,h2,h3{text-wrap:balance}.logo{font-size:20px}.prog b{font-size:35px}.b{padding:12px 22px 8px}
+h3,.book h3{font-weight:400;font-size:22px}.say p,.lead,.me .txt p{font-family:'Haepaming Serif','Noto Serif KR',serif}
+.me .txt p{font-size:18px}.me .txt b{color:var(--hill);font-weight:400;font-size:20px}
+.talk{border-top:1px solid var(--line);padding-top:30px}.talk p{color:var(--soft)}
+.seven{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-top:40px}.seven li{display:flex;flex-direction:column}.seven b{font-size:clamp(48px,6vw,76px);line-height:1.15;font-weight:400;color:var(--hill)}.seven span{font-size:18px;line-height:1.5}.seven small{margin-top:4px}
+.call{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:20px 64px;border-top:4px solid var(--hill);padding:36px 0 44px}.call .q{font:400 clamp(25px,3vw,34px)/1.5 'Haepaming Serif','Noto Serif KR',serif}.call div p+p{margin-top:12px}.call .motto{color:var(--hill);font-size:19px}
+.sub{margin-top:56px}.aud{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:18px}.aud>div{background:var(--leaf);border-radius:8px;padding:22px 20px 12px}.aud p{color:var(--soft);font-size:16px;margin-bottom:8px}
+.aud a,.pick a{display:flex;align-items:center;min-height:48px;padding:9px 0;text-decoration:none;line-height:1.5}.aud a{border-top:1px solid #b9c9b8;font-size:16px}.aud a:hover,.pick a:hover{text-decoration:underline;text-underline-offset:5px}.lec .pick li{padding:0}.hint{color:var(--soft);font-size:15px;margin-top:4px}
+@media(max-width:900px){.call{grid-template-columns:minmax(0,1fr)}.aud{grid-template-columns:1fr 1fr}.seven{grid-template-columns:minmax(0,1fr);gap:0;margin-top:22px}.seven li{display:grid;grid-template-columns:62px 1fr;align-items:center;border-bottom:1px solid #b9c9b8;padding:6px 0}.seven b{font-size:42px;grid-row:span 2}.seven small{margin:0}}
+@media(max-width:560px){.aud{grid-template-columns:minmax(0,1fr)}}
+.back{background:var(--sky);padding:6px max(5vw,20px) 0}.back a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}#quizbox{scroll-margin-top:112px}
+.tt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin-top:56px;padding-bottom:12px;border-bottom:4px solid var(--hill)}.tt a{padding:10px 0;text-underline-offset:5px}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}.topics li{display:flex;flex-direction:column;padding:24px 0 16px;border-bottom:1px solid var(--line)}.topics h3{font-size:20px}.topics h3 a{text-decoration:none}.topics h3 a:hover{text-decoration:underline;text-underline-offset:5px}.topics p{color:var(--soft);font-size:16px;margin:6px 0 10px}.topics li:target{background:linear-gradient(90deg,#f0c36a66,#f0c36a00)}
+.go2{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:auto;font-size:16px}.go2 a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}.play{color:#8a4b12;gap:9px}.play::before{content:"";border:7px solid transparent;border-left:11px solid currentColor;border-right:0}.play small{color:inherit}
+.where{display:grid;grid-template-columns:1fr 1fr;gap:12px 64px;margin-top:10px}.where dt{color:var(--hill)}.where dd{color:var(--soft);font-size:16px}
+.topics li:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:900px){.topics,.where{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1100px){.aud{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.aud>div{padding-left:18px;padding-right:18px}}
+.soon{flex-basis:100%;color:var(--soft)}.next{margin-top:10px}
+#mail a{display:inline-block;padding:9px 0;overflow-wrap:anywhere;text-underline-offset:5px;user-select:all}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#top"><img src="img/logo.webp" alt="">해파밍연구소</a>
+<nav aria-label="주 메뉴"><a href="#test">테스트</a><a href="#happaming">해파밍</a><a href="#books">저서</a><a href="#about">소개</a><a href="#lecture">강연</a><a href="#contact">문의</a></nav></div></header>
+<main id="top">
+<div class="hero"><picture><source media="(max-width:760px)" srcset="img/banner-m.webp" width="1220" height="630"><img src="img/banner.webp" width="2000" height="870" alt="초록 언덕 위로 해가 뜨고, 오원식의 해파밍연구소, 행복을 가꾸다 Happiness Farming이라는 글씨 옆에 팔짱을 끼고 웃는 오원식"></picture></div>
+<div class="band say"><div class="in"><h1>행복하려고 노력하는 게 아니라,<br>행복하니까 노력하는 것입니다.</h1>
+<div><p>행복은 한 번에 크게 얻는 상이 아니라 날마다 짓는 농사입니다. 해파밍연구소는 약학과 상담심리학의 눈으로 행복을 가꾸는 방법을 연구하고 나눕니다.</p>
+<div class="act"><a class="b sun" href="#test">행복호르몬 테스트</a><a class="b line" href="#contact">강연 문의하기</a></div></div></div></div>
+
+<section class="band" id="happaming"><div class="in"><h2>해파밍, 행복을 농사짓다</h2>
+<p class="lead">해파밍(Happaming)은 Happiness Farming, 곧 행복 농사입니다. 자극을 좇아 캐내기만 하는 도파밍(Dopaming)과 마주 보는 말입니다.</p>
+<ol class="farm"><li><h3>밭 고르기</h3><p>잠, 식사, 움직임으로 몸의 바탕을 다집니다.</p></li><li><h3>씨 뿌리기</h3><p>감사 한 줄, 안부 인사처럼 작은 행동을 시작합니다.</p></li><li><h3>가꾸기</h3><p>같은 때 같은 곳에서 되풀이해 습관으로 키웁니다.</p></li><li><h3>거두고 나누기</h3><p>기쁨을 알아차리고 곁의 사람과 함께합니다.</p></li></ol>
+<div class="two talk"><div><h3>비우기보다 채우기</h3><p>나쁜 습관은 참기만 해서는 벗어나기 어렵습니다. 빈자리를 운동, 배움, 관계, 창작처럼 몰입할 좋은 일로 채웁니다. 내 삶의 운전대를 내가 잡는 감각도 함께 키웁니다. 중독 치료가 필요할 때는 전문기관의 도움을 함께 받으세요.</p></div><div><h3>도파민은 나쁜 물질일까요?</h3><p>아닙니다. 도파민은 배우고 움직이게 하는 데 꼭 필요합니다. 문제는 빠르고 강한 자극만 되풀이하는 생활입니다. 해파밍은 도파민을 없애지 않고 쓸 곳을 바꿉니다.</p></div></div></div></section>
+
+<section class="band leaf" id="short"><div class="in"><h2>짧게 불행하고 자주 행복하세요</h2>
+<p class="lead">불행을 모두 없앨 수는 없습니다. 다만 머무는 시간은 줄이고, 행복을 만나는 횟수는 늘릴 수 있습니다.</p>
+<svg class="curve" viewBox="0 0 1000 170" role="img" aria-label="짧은 불행 뒤 회복하고 작은 기쁨이 자주 찾아오는 모습을 그린 개념도"><path d="M0 90H1000" stroke="#b9c9b8" stroke-width="2"/><path d="M4 90C90 90 90 162 150 162S220 90 300 90" stroke="#a5681a" stroke-width="7"/><path d="M300 90q45-120 90 0h50q45-120 90 0h50q45-120 90 0h50q45-120 90 0h50q45-120 90 0h46" stroke="#1f3a2e" stroke-width="7"/></svg>
+<div class="cap"><span>짧은 불행과 회복</span><span>자주 찾아오는 작은 기쁨</span></div>
+<div class="two"><div><h3>짧게 불행하기: 켜진 경보 끄기</h3><p>스트레스 반응은 우리를 지키는 장치입니다. 일이 끝나면 가라앉지만, 걱정을 곱씹으면 경보가 오래 이어져 몸에 부담이 쌓입니다.</p><ul><li>감정에 이름 붙이기. “지금 화가 났구나.”</li><li>1분 동안 날숨을 들숨보다 길게 쉬기</li><li>5분 걷고, 지금 할 수 있는 일 하나 고르기</li></ul></div>
+<div><h3>자주 행복하기: 작게, 여러 번</h3><p>큰 기쁨에는 곧 익숙해지기 쉽습니다. 행복감에는 긍정 감정의 세기보다 빈도가 더 중요하다는 연구가 있습니다(Diener 등, 1991).</p><ul><li>아침 햇빛 보며 걷기</li><li>고마운 일 한 줄 적기</li><li>가족에게 먼저 인사하기</li></ul></div></div>
+<p class="note">그림은 개념도이며 측정값이 아닙니다. 이 글은 교육용으로, 진단과 치료를 대신하지 않습니다. 우울과 불안이 오래가거나 중독 치료가 필요할 때는 전문기관의 도움을 받으세요. 마음이 위급할 때는 자살예방 상담전화 109로 연락하세요.</p></div></section>
+
+<section class="band hill" id="dose"><div class="in"><h2>아침부터 행복해지는 도즈업 루틴</h2>
+<p class="lead">네 가지 행복 물질의 앞 글자를 딴 D.O.S.E.를 길잡이 삼아 일상의 작은 행동을 실천합니다.</p>
+<dl class="dose"><div><b aria-hidden="true">D</b><dt>도파민</dt><dd>목표를 향해 움직이고 배우는 일. 오늘 할 일 하나를 끝냅니다.</dd></div><div><b aria-hidden="true">O</b><dt>옥시토신</dt><dd>믿고 가까워지는 관계. 가족을 안으며 인사합니다.</dd></div><div><b aria-hidden="true">S</b><dt>세로토닌</dt><dd>기분과 생활 리듬의 조절. 아침 햇빛을 보며 걷습니다.</dd></div><div><b aria-hidden="true">E</b><dt>엔도르핀</dt><dd>통증을 덜고 운동과 웃음에 관여. 가볍게 달리고 크게 웃습니다.</dd></div></dl>
+<p class="note">‘행복호르몬’은 신경전달물질과 호르몬을 아우르는 쉬운 표현입니다. 한 물질이 한 감정만 맡지는 않습니다.</p><h3 style="margin-top:36px">나는 네 가지 중 무엇이 잘 자랄까요?</h3><div class="act" style="margin-top:14px"><a class="b sun" href="#test">24문항 테스트 해보기</a></div></div></section>
+
+<section class="band" id="books"><div class="in"><h2>두 권의 책으로 만나는 행복 실천</h2>
+<div class="books"><article class="book"><img src="img/book-happaming.jpg" width="360" height="533" alt="해파밍, 세상에서 가장 좋은 중독 앞표지"><div><h3>해파밍: 세상에서 가장 좋은 중독</h3><p>중독을 비우고, 행복을 채우세요. 도파민에 끌려다니지 않고 행복해지는 방법을 담았습니다.</p><p><small>도서출판 좋은땅 · 17,000원<br>ISBN 979-11-388-6687-3</small></p></div></article>
+<article class="book"><img src="img/book-happits.jpg" width="360" height="522" alt="행복을 씁시다! Do HAPPITS! 앞표지"><div><h3>행복을 씁시다! Do HAPPITS!</h3><p>30년 가까이 쌓고 덜어낸 행복실천 기록입니다. 행복이 쉬워지는 일곱 가지 습관을 소개합니다.</p><p><small>도서출판 좋은땅 · 2025년 12월 초판, 2026년 11월 2쇄<br>ISBN 979-11-388-5037-7</small></p></div></article></div>
+<div class="act" style="margin-top:36px"><a class="b" href="https://litt.ly/happits" target="_blank" rel="noopener">저자 링크 모음 보기</a></div></div></section>
+
+<section class="band leaf" id="happits"><div class="in"><h2>행복이 쉬워지는 일곱 가지 습관</h2><p class="lead">‘행복을 씁시다! Do HAPPITS!’에서 소개하는 HAPPITS의 일곱 글자입니다. 오늘은 한 글자만 골라도 좋습니다.</p><ol class="seven"><li><b aria-hidden="true">H</b><span>내 마음에 솔직하기</span><small lang="en">Heart</small></li><li><b aria-hidden="true">A</b><span>가족과 함께하기</span><small lang="en">Attachment</small></li><li><b aria-hidden="true">A</b><span>매사에 감사하기</span><small lang="en">Appreciation</small></li><li><b aria-hidden="true">P</b><span>위로하고 칭찬하기</span><small lang="en">Praise and comfort</small></li><li><b aria-hidden="true">I</b><span>나에게 몰입하기</span><small lang="en">Immersion</small></li><li><b aria-hidden="true">T</b><span>남에게 공감하기</span><small lang="en">Togetherness</small></li><li><b aria-hidden="true">S</b><span>다 함께 건강하기</span><small lang="en">Satisfaction</small></li></ol></div></section>
+
+<section class="band me" id="about"><div class="in"><div class="top"><img src="img/arms.webp" width="840" height="1122" alt="팔짱을 끼고 활짝 웃는 오원식"><div class="txt"><h2>행복실천가 오원식</h2>
+<p>제주에서 번영약국을 운영하는 약사이자 심리상담사입니다. 몸이 아파 찾아오신 분들과 이야기를 나누다 보면, 약만으로는 채워지지 않는 마음의 빈자리가 보였습니다.</p>
+<p>우울과 무기력, 공허함을 달래려 스마트폰이나 자극적인 쾌락에 기대는 분들을 보며 질문이 생겼습니다. 약학에 이어 상담심리학을 공부하며, 행복은 거창한 목표가 아니라 매일 반복하는 작은 실천이라는 사실을 배웠습니다.</p>
+<p>지금은 10대부터 70대까지, 연 100회 가까이 강연으로 만나고 있습니다.</p></div></div>
+<div class="call"><p class="q">선행(先行)보다<br>선행(先幸)입니다.</p><div><p>먼저 성공하고 나서 행복해지려 애쓰는 대신, 지금 여기서 먼저 행복해질 때 비로소 앞으로 나아갈 힘이 생깁니다.</p><p>누군가에게 억지로 긍정적인 마음을 강요하기보다, 자신의 감정을 있는 그대로 마주하고 곁의 사람과 따뜻하게 연결되는 법을 나누고 싶습니다.</p><p class="motto">좌우명, “두 손을 펴고 마음껏 살다”</p></div></div>
+<div class="cv"><div><h3>지금 하는 일</h3><ul><li>번영약국 약국장, 해파밍연구소 소장</li><li>대한약사회 약바로쓰기운동본부 중독예방교육 강사</li><li>제주도약사회 의약품 안전사용교육 강사</li><li>지노블 고문(커플 카운슬러)</li></ul></div><div><h3>지나온 길</h3><ul><li>전 제주대학교 약학대학 겸임교수</li><li>전 대한약사회 상임이사</li><li>전 TBN 교통방송, JIBS 요망진 라디오 게스트</li><li>보건복지부 장관 표창, 제주시장 감사패 외 다수</li></ul></div><div><h3>학력</h3><ul><li>중앙대학교 약학대학 및 동대학원 졸업</li><li>SDU 상담심리학과 졸업</li></ul></div></div></div></section>
+
+<section class="band" id="lecture"><div class="in"><h2>강연과 연수</h2><p class="lead">듣기만 하는 강의를 넘어, 자신을 돌아보고 긍정적인 나를 찾는 쌍방향 시간입니다. 시간과 내용은 기관에 맞춰 조절합니다.</p>
+<div class="prog"><div><b>60~90분</b><h3>강연</h3><p>약학과 심리학을 넘나드는 이야기로 핵심을 전합니다.</p></div><div><b>120분</b><h3>강연과 문답</h3><p>강연 60분에 사전문답과 즉문즉답 60분을 더합니다.</p></div><div><b>180분</b><h3>강연, 문답, 실천 연습</h3><p>워크시트로 나만의 행복 실천을 직접 설계합니다.</p></div></div>
+<h3 class="sub">누구와 함께하는 자리인가요?</h3><div class="aud"><div><h3>학교·청소년</h3><p>중독 예방과 자존감</p><ul><li><a href="#topic-1" data-g="학교·청소년">세상에서 가장 좋은 중독</a></li><li><a href="#topic-7" data-g="학교·청소년">나는 빠르게 성공할 수 있는가</a></li></ul></div><div><h3>기업·공공기관</h3><p>번아웃 회복과 소통</p><ul><li><a href="#topic-6" data-g="기업·공공기관">업무 효율 향상을 위한 도즈업 루틴</a></li><li><a href="#topic-5" data-g="기업·공공기관">직장인을 위한 응원</a></li></ul></div><div><h3>학부모·자녀</h3><p>이해하고 믿어주는 부모</p><ul><li><a href="#topic-12" data-g="학부모·자녀">아빠가 늦게 깨달은 것들</a></li><li><a href="#topic-3" data-g="학부모·자녀">아침부터 행복해지는 습관, 도즈업 루틴</a></li></ul></div><div><h3>부부·가족</h3><p>함께 사는 마음과 관계</p><ul><li><a href="#topic-10" data-g="부부·가족">결혼은 손해 보기 위해 하는 것이다</a></li><li><a href="#topic-4" data-g="부부·가족">행복을 씁시다! Do HAPPITS!</a></li></ul></div><div><h3>시니어</h3><p>일상의 리듬과 돌봄</p><ul><li><a href="#topic-9" data-g="시니어">행복한 삶과 건강: 몸과 마음이 건강한 나를 찾아서</a></li><li><a href="#topic-8" data-g="시니어">성공한 인생을 위해 노중(路中)을 준비하라</a></li></ul></div></div>
+<div class="tt"><h3>강연 주제 열두 가지</h3><a href="https://www.youtube.com/playlist?list=PLaANmETStZPRqfEkjVbmbwTrjOtNRLIa4" target="_blank" rel="noopener">강연 영상 모두 보기</a></div>
+<ul class="topics"><li id="topic-1"><h3><a href="https://www.youtube.com/watch?v=t5OUe0SGMk8" target="_blank" rel="noopener">세상에서 가장 좋은 중독</a></h3><p>참기만 하기보다, 빈자리를 몰입할 좋은 일로 채우는 중독 예방 강연입니다.</p><div class="go2"><a class="play" href="https://www.youtube.com/watch?v=t5OUe0SGMk8" target="_blank" rel="noopener">영상 보기<small>제주고등학교 강연</small></a><a href="#contact" data-t="0">이 주제로 문의</a></div></li>
+<li id="topic-3"><h3><a href="https://www.youtube.com/watch?v=hGjl8yDLA0I" target="_blank" rel="noopener">아침부터 행복해지는 습관, 도즈업 루틴</a></h3><p>네 가지 행복 물질을 길잡이 삼아 아침의 작은 습관을 만듭니다.</p><div class="go2"><a class="play" href="https://www.youtube.com/watch?v=hGjl8yDLA0I" target="_blank" rel="noopener">영상 보기<small>썰즈데이 강의 1주차</small></a><a href="#contact" data-t="2">이 주제로 문의</a></div></li>
+<li id="topic-4"><h3><a href="https://www.youtube.com/watch?v=2oED9xgYmrM" target="_blank" rel="noopener">행복을 씁시다! Do HAPPITS!</a></h3><p>W.A.N.T.와 일곱 가지 습관 HAPPITS로 일상을 가꾸는 이야기입니다.</p><div class="go2"><a class="play" href="https://www.youtube.com/watch?v=2oED9xgYmrM" target="_blank" rel="noopener">영상 보기<small>북토크 1부</small></a><a href="#contact" data-t="3">이 주제로 문의</a></div></li>
+<li id="topic-7"><h3><a href="https://www.youtube.com/watch?v=RMt4uPsrchE" target="_blank" rel="noopener">나는 빠르게 성공할 수 있는가</a></h3><p>성공을 서두르는 마음을 멈추어 바라보고, 스스로에게 묻는 시간입니다.</p><div class="go2"><a class="play" href="https://www.youtube.com/watch?v=RMt4uPsrchE" target="_blank" rel="noopener">영상 보기<small>썰즈데이 강의 2주차</small></a><a href="#contact" data-t="6">이 주제로 문의</a></div></li>
+<li id="topic-8"><h3><a href="https://www.youtube.com/watch?v=JyPXW8jbCgA" target="_blank" rel="noopener">성공한 인생을 위해 노중(路中)을 준비하라</a></h3><p>지금 걷고 있는 길 위의 시간을 어떻게 준비할지 이야기합니다.</p><div class="go2"><a class="play" href="https://www.youtube.com/watch?v=JyPXW8jbCgA" target="_blank" rel="noopener">영상 보기<small>썰즈데이 강의 3주차</small></a><a href="#contact" data-t="7">이 주제로 문의</a></div></li>
+<li id="topic-10"><h3><a href="https://www.youtube.com/watch?v=ZdZ9fdUdnXU" target="_blank" rel="noopener">결혼은 손해 보기 위해 하는 것이다</a></h3><p>부부와 결혼을 앞둔 분들이 함께 듣는 이야기입니다.</p><div class="go2"><a class="play" href="https://www.youtube.com/watch?v=ZdZ9fdUdnXU" target="_blank" rel="noopener">영상 보기<small>썰즈데이 강의 4주차</small></a><a href="#contact" data-t="9">이 주제로 문의</a></div></li>
+<li id="topic-6"><h3>업무 효율 향상을 위한 도즈업 루틴</h3><p>출근 전 아침의 작은 습관으로 활력을 채우고, 일에 몰입할 준비를 돕는 직장인 맞춤 강연입니다.</p><div class="go2"><a class="play" href="https://www.youtube.com/watch?v=LizM6u1Fl-8" target="_blank" rel="noopener">관련 영상<small>남동구 약사회 도즈업 루틴 강연</small></a><a href="#contact" data-t="5">이 주제로 문의</a></div></li>
+<li id="topic-12"><h3>아빠가 늦게 깨달은 것들</h3><p>아이를 이해하고 믿어주는 부모가 되는 길을, 같은 아빠의 마음으로 나누는 부모·자녀 교육입니다.</p><div class="go2"><span class="soon">시리즈 영상 준비 중</span><a class="play" href="https://www.youtube.com/shorts/Vh21Ji00WWo" target="_blank" rel="noopener">관련 영상<small>아이에게 큰소리치면 안 되는 이유</small></a><a class="play" href="https://www.youtube.com/shorts/WOLjpGrzvBY" target="_blank" rel="noopener">관련 영상<small>아이들이 중독에 빠지는 이유</small></a><a href="#contact" data-t="11">이 주제로 문의</a></div></li>
+<li id="topic-2"><h3>호르몬이 알려주는 행복의 비밀</h3><p>도파민, 옥시토신, 세로토닌, 엔도르핀을 약사의 눈으로 쉽게 풀어냅니다.</p><div class="go2"><a href="#contact" data-t="1">이 주제로 문의</a></div></li>
+<li id="topic-5"><h3>직장인을 위한 응원</h3><p>일하는 분들의 번아웃 회복과 소통을 함께 이야기합니다.</p><div class="go2"><a href="#contact" data-t="4">이 주제로 문의</a></div></li>
+<li id="topic-9"><h3>행복한 삶과 건강: 몸과 마음이 건강한 나를 찾아서</h3><p>몸과 마음의 건강을 함께 살피며 나를 돌보는 시간입니다.</p><div class="go2"><a href="#contact" data-t="8">이 주제로 문의</a></div></li>
+<li id="topic-11"><h3>10억 건강비법! 100억 행복비법!</h3><p>건강과 행복을 함께 챙기는 방법을 나누는 강연입니다.</p><div class="go2"><a href="#contact" data-t="10">이 주제로 문의</a></div></li>
+</ul>
+<h3 class="sub">함께한 곳</h3><dl class="where"><div><dt>제주</dt><dd>제주도청, 제주시청, 제주자치경찰위원회, 제주소방본부, 응급의료지원단, 제주대학교, 탐라교육원, 국제교육원, 서귀포보건소, 공공정책연수원 외 다수</dd></div><div><dt>전국</dt><dd>ETRI, 지방공기업평가원, 한국보건복지인재원, 노인복지중앙회, 대구·세종·울산시교육청, 경상남도교육청 및 대학 강의 다수</dd></div></dl></div></section>
+
+<section class="band yt"><div class="in"><div><h3>유튜브 ‘행복실천가 오원식의 작은 깨달음’</h3><p>1분 쇼츠와 짧은 에피소드로 만나는 일상 속 행복 실천</p><p class="next">준비 중인 시리즈: ‘아빠가 늦게 깨달은 것들’, ‘해파밍레시피’</p></div><a class="b" href="https://www.youtube.com/@wayner0403" target="_blank" rel="noopener">채널 보러 가기</a></div></section>
+
+<section class="band leaf end" id="contact" style="padding-bottom:0"><div class="in ask"><div style="padding-bottom:clamp(40px,6vw,84px)"><h2>강연·협업 문의</h2><p class="lead">내용을 적으시면 보내기 좋은 문의 글로 정리해 드립니다. 복사해서 메일로 보내주세요.</p><p id="mail" style="margin-top:12px;font-weight:700"></p>
+<form id="f"><label>기관명 또는 성함<input id="who" required autocomplete="organization"></label><label>회신받을 연락처<input id="back" required placeholder="이메일 또는 전화번호"></label><label>문의 유형<select id="kind"><option>강연·연수</option><option>도서·북토크</option><option>방송·인터뷰</option><option>기타</option></select></label><label>함께할 분들<select id="aud"><option value="">아직 정하지 않음</option><option>학교·청소년</option><option>기업·공공기관</option><option>학부모·자녀</option><option>부부·가족</option><option>시니어</option><option>기타</option></select></label><label>관심 있는 강연 주제<select id="topic"><option value="">상의해서 정하고 싶음</option><option>세상에서 가장 좋은 중독</option><option>호르몬이 알려주는 행복의 비밀</option><option>아침부터 행복해지는 습관, 도즈업 루틴</option><option>행복을 씁시다! Do HAPPITS!</option><option>직장인을 위한 응원</option><option>업무 효율 향상을 위한 도즈업 루틴</option><option>나는 빠르게 성공할 수 있는가</option><option>성공한 인생을 위해 노중(路中)을 준비하라</option><option>행복한 삶과 건강: 몸과 마음이 건강한 나를 찾아서</option><option>결혼은 손해 보기 위해 하는 것이다</option><option>10억 건강비법! 100억 행복비법!</option><option>아빠가 늦게 깨달은 것들</option></select></label><label>희망 일정<input id="when" placeholder="예: 2027년 3월 중"></label><label class="w">상세 내용<textarea id="what" rows="4" required placeholder="대상, 인원, 원하시는 주제를 편하게 적어주세요."></textarea></label>
+<div class="act w" style="margin:0"><button class="b">문의 글 만들기</button><button class="b line" type="button" id="copy" hidden>복사하기</button></div><p class="w" id="st" role="status"></p><div class="w" id="out" hidden></div></form></div>
+<img src="img/fist.webp" width="720" height="900" alt="두 주먹을 쥐고 응원하는 오원식"></div></section>
+</main>
+<div id="test" hidden><div class="back"><a href="#top">홈페이지 첫 화면으로</a></div><div id="quizbox"></div></div>
+<footer><div class="in"><b>해파밍연구소 · 행복실천가 오원식</b><span><a href="https://www.youtube.com/@wayner0403" target="_blank" rel="noopener">유튜브</a> &nbsp; <a href="https://litt.ly/happits" target="_blank" rel="noopener">링크 모음</a></span></div></footer>
+<script src="quiz.js"></script>
+<script>{
+const home=document.getElementById('top'),test=document.getElementById('test');let made=false;
+function route(){const on=location.hash==='#test';if(on&&!made){mountQuiz(document.getElementById('quizbox'),false);made=true}
+const was=!test.hidden;test.hidden=!on;home.hidden=on;
+if(on)scrollTo(0,0);else if(was)(document.getElementById(location.hash.slice(1))||home).scrollIntoView()}
+addEventListener('hashchange',route);route();
+}</script>
+<script>{
+const EMAIL='happaming.official@gmail.com';
+const $=i=>document.getElementById(i);
+$('mail').innerHTML='받는 주소<br><a href="mailto:'+EMAIL+'">'+EMAIL+'</a>';
+$('f').addEventListener('submit',e=>{e.preventDefault();const v=i=>$(i).value.trim();
+$('out').textContent=`[해파밍연구소 ${v('kind')} 문의]\n기관/성함: ${v('who')}\n회신 연락처: ${v('back')}\n함께할 분들: ${v('aud')||'협의'}\n관심 주제: ${v('topic')||'협의'}\n희망 일정: ${v('when')||'협의'}\n\n${v('what')}`;
+$('out').hidden=$('copy').hidden=false;$('st').textContent='문의 글이 만들어졌습니다. 아직 전송된 것은 아닙니다.'});
+document.querySelectorAll('[data-g]').forEach(a=>a.addEventListener('click',()=>{$('aud').value=a.dataset.g;$('aud').dispatchEvent(new Event('input',{bubbles:true}))}));
+document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',()=>{$('topic').selectedIndex=+a.dataset.t+1;$('kind').selectedIndex=0;$('topic').dispatchEvent(new Event('input',{bubbles:true}));$('st').textContent='고르신 주제를 문의서에 담았습니다.'}));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('st').textContent='복사했습니다. 메일에 붙여 넣어 보내주세요.'}catch{$('st').textContent='복사되지 않았습니다. 아래 글을 길게 눌러 직접 복사해 주세요.'}});
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
