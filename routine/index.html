@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><base href="../">
+<title>나만의 도즈업 루틴 만들기</title>
+<meta name="description" content="네 가지 행복호르몬 레시피에서 하나씩 골라 나만의 아침 루틴을 만들고, 일주일 동안 해보세요. 해파밍연구소">
+<link rel="canonical" href="https://happaming-lab.github.io/routine/"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="나만의 도즈업 루틴 만들기"><meta property="og:description" content="네 가지 레시피에서 하나씩 골라 나만의 아침 루틴을 만들어 보세요. 해파밍연구소"><meta property="og:url" content="https://happaming-lab.github.io/routine/"><meta property="og:image" content="https://happaming-lab.github.io/img/share2.jpg"><meta property="og:locale" content="ko_KR">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR&amp;display=swap">
+<style>
+/* 제주고딕 (OFL, font/OFL.txt). 직접 쓴 글자까지 보이도록 전체 글꼴을 뒤에 둔다 */
+@font-face{font-family:'Haepaming Sans';src:url(font/gothic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Jeju Full';src:url(font/jeju-gothic.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;--ink:#1b3429;--soft:#4a5d53;--deep:#1f3a2e;--hill:#4e7660;--leaf:#e2e9dc;--sky:#f6f4f0;--sun:#f0c36a;--line:#cfd9cf;--D:#b9502c;--O:#8f5f08;--S:#2f7485;--E:#4d7223}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 'Haepaming Sans','Jeju Full','Noto Sans KR','Malgun Gothic',sans-serif;font-synthesis:none;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0;border:0}ul,ol{list-style:none}h1,h2,h3{font-weight:400;line-height:1.42;text-wrap:balance}
+h1{font-size:clamp(31px,8.4vw,48px)}h2{font-size:clamp(24px,6vw,32px)}h3{font-size:21px}
+a{color:inherit;text-underline-offset:5px}:focus-visible{outline:3px solid #b5790f;outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.in{max-width:640px;margin:auto;padding-inline:22px}
+header{background:var(--sky)}header .in{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:19px}.logo img{width:40px;height:40px;border-radius:50%}
+.hero{background:var(--sky);padding:22px 0 34px}.hero p{margin-top:12px;color:var(--soft);font-size:18px}
+.sec{padding:40px 0}.leaf{background:var(--leaf)}.deep{background:var(--deep);color:#fff}.deep .soft{color:#d3e0d7}
+.sec p{margin-top:8px}.soft{color:var(--soft)}.small{font-size:15px;line-height:1.7}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px 8px;border:2px solid var(--deep);border-radius:8px;background:var(--deep);color:#fff;font:inherit;text-decoration:none;text-align:center;cursor:pointer}
+.b.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}.b.line{background:none;color:inherit;border-color:currentColor}
+.act{display:grid;gap:10px;margin-top:22px}
+.r{padding:26px 0 24px;border-bottom:1px solid var(--line)}.r h2{display:flex;align-items:center;gap:12px;font-size:23px}
+.i{flex:none;display:inline-grid;place-items:center;width:40px;height:40px;padding-top:3px;border-radius:50%;color:#fff;font-size:21px;line-height:1;font-style:normal}
+.o{display:grid;gap:8px;margin-top:14px}
+.o button,.c button{min-height:50px;padding:12px 16px 8px;border:1.5px solid #7f9488;border-radius:8px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+button[aria-pressed=true]{background:var(--deep)!important;border-color:var(--deep)!important;color:#fff!important}
+.c{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}.c button{padding-inline:2px;text-align:center;font-size:16px}
+label{display:block;margin-top:12px;font-size:15px;color:var(--soft)}
+input,select{display:block;width:100%;min-height:50px;margin-top:4px;padding:12px 14px 8px;border:1.5px solid #7f9488;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.card{background:#fff;color:var(--ink);border-radius:12px;padding:24px 22px 18px;margin-top:20px}
+.card li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.card li:first-child{border:0}.card small{display:block;font-size:15px;color:var(--soft);line-height:1.5}.card li span{font-size:19px;line-height:1.5}.w .soft{font-size:15px}.w .say{font-size:21px}
+.k li{padding:16px 0;border-bottom:1px solid #b9c9b8}.k p{margin:0}.d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px;max-width:400px}
+.d button{aspect-ratio:1;min-height:42px;width:100%;padding:3px 0 0;border:1.5px solid #7f9488;border-radius:50%;background:#fff;color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.tx{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+#pic img{display:block;width:100%;margin-top:16px;border-radius:12px;border:1px solid var(--line)}
+.w{border-top:1px solid var(--line);padding:14px 0}.say{font-size:21px;line-height:1.5;color:var(--hill)}
+@media(max-width:360px){.c{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#top"><img src="img/logo.webp" alt="">해파밍연구소</a></div></header>
+<main>
+<div class="hero"><div class="in"><h1>나만의 도즈업 루틴 만들기</h1><p>네 가지 레시피에서 마음 가는 것을 하나씩 고르시면, 내일 아침부터 해볼 수 있는 나만의 순서가 됩니다.</p></div></div>
+
+<div id="make" hidden>
+<section class="sec" style="padding-top:14px"><div class="in"><div id="rec"></div><p class="small soft" style="margin-top:16px">네 가지를 다 고르지 않으셔도 됩니다. 하나만 골라도 충분합니다.</p></div></section>
+<section class="sec leaf"><div class="in"><h2>내 성향에 하나 더하기</h2><p>행복호르몬 테스트에서 높게 나온 성향을 골라 주세요. 그 성향에 더하면 좋은 습관을 알려드립니다.</p><div class="c" id="ty"></div><div id="add"></div><p><a href="#test">아직 모르신다면, 24문항 테스트 해보기</a></p></div></section>
+<section class="sec"><div class="in"><h2>언제 하면 좋을까요?</h2><p class="soft">늘 하던 일 바로 뒤에 붙이면 잊지 않고 하기 쉽습니다.</p><div id="tm"></div><label>별명 (쓰지 않으셔도 됩니다)<input id="nick" maxlength="12" autocomplete="off"></label><div class="act"><button class="b" id="done">내 루틴 완성하기</button></div><p role="status" id="ms"></p></div></section>
+</div>
+
+<div id="mine" hidden>
+<section class="sec deep"><div class="in"><h2 id="mt" tabindex="-1"></h2><p class="soft" id="sv"></p><ul class="card" id="ls"></ul><div class="act"><button class="b sun" id="shot">사진으로 간직하기</button><button class="b line" id="cp">글로 복사하기</button><button class="b line" id="ed">레시피 고치기</button></div><p role="status" class="small" id="st"></p><div id="pic"></div></div></section>
+<section class="sec leaf"><div class="in"><h2>일주일만 해보세요</h2><p>해본 날을 눌러 주세요. 빠진 날은 실패한 날이 아니라 쉬어 간 날입니다.</p><ul class="k" id="ck"></ul></div></section>
+<section class="sec"><div class="in"><h2>일주일 뒤, 다시 살펴보기</h2><div id="rv"></div><div class="act"><button class="b" id="ag">같은 루틴으로 새 일주일 시작하기</button></div><p role="status" class="small" id="as"></p></div></section>
+</div>
+
+<section class="sec leaf" id="pair"><div class="in"><h2>유형끼리 잘 지내는 법</h2><p>나와 떠오르는 그 사람의 성향을 골라 보세요.</p><p style="margin-top:16px">나</p><div class="c" id="pm" style="margin-top:4px"></div><p style="margin-top:14px">그 사람</p><div class="c" id="py" style="margin-top:4px"></div><div class="card" id="pc" role="status"></div><p class="small soft" style="margin-top:14px">재미로 보는 궁합이며, 연구로 검증된 것은 아닙니다.</p></div></section>
+
+<section class="sec deep"><div class="in"><h2>써 보시니 어떠셨나요?</h2><p class="soft">해보신 이야기를 들려주시면 큰 힘이 됩니다. 도즈업 루틴을 담은 새 책도 준비하고 있습니다.</p><div class="act"><a class="b sun" href="#contact">해파밍연구소에 이야기 전하기</a><a class="b line" href="#books">책으로 만나는 행복 실천</a><a class="b line" href="#test">행복호르몬 테스트 해보기</a></div></div></section>
+<section class="sec" style="padding:26px 0 34px"><div class="in small soft"><p>만드신 루틴은 이 기기의 이 브라우저에만 저장되며, 해파밍연구소도 볼 수 없습니다. 인터넷 기록을 지우면 사라지니 사진으로도 남겨 두세요.</p><p>지병이 있거나 약을 드신다면 격한 운동을 시작하기 전에 의사나 약사와 상의하시고, 가슴 통증이나 심한 숨참이 있으면 바로 멈추세요. 이 내용은 교육용이며 진단과 치료를 대신하지 않습니다. 마음이 위급할 때는 자살예방 상담전화 109로 연락하세요.</p><p id="dl"><button class="tx" id="rm">내 루틴 지우기</button></p></div></section>
+</main>
+<script src="quiz.js"></script>
+<script>{
+// 고른 내용은 localStorage에만 둔다. 밖으로 보내지 않는다
+const $=i=>document.getElementById(i),KEY='haepaming-routine',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const WHEN=['일어나자마자','씻고 나서','아침 먹을 때','집을 나설 때','일터에 도착해서','저녁에'];
+const SUB={D:'해내고 싶은 마음',O:'믿고 기대는 마음',S:'편안하고 든든한 마음',E:'시원하게 풀리는 마음'};
+const R={ // [실천, 어울리는 때]
+D:[['일어나서 바로 씻기',0],['오늘 할 일 하나 적기',1],['작은 일 하나 끝내기',4],['안 해본 것 하나 해보기',4]],
+O:[['가족 꼭 안아 주기',1],['아침 함께 먹기',2],['고맙다고 말하기',3],['안부 문자 한 통 보내기',4]],
+S:[['아침 햇빛 보며 걷기',3],['푸른 채소 꼭꼭 씹어 먹기',2],['창을 열고 천천히 숨 쉬기',0],['어제의 나를 칭찬하기',1]],
+E:[['크게 한 번 웃기',1],['숨이 찰 만큼 힘차게 걷기',3],['노래 한 곡에 몸 풀기',1],['계단으로 올라가기',4]]};
+const ALL=[...K,'P'],blank=()=>({p:{},w:{},own:{},type:'',nick:'',at:0,ck:{}});
+let ok=true,S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.p&&v.w)S={...S,...v}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));ok=true}catch{ok=false}};
+const q=new URLSearchParams(location.search).get('t');if(K.includes(q)&&!S.at)S.type=q;
+const color=k=>k==='P'?'var(--hill)':`var(--${k})`,badge=k=>`<i class="i" style="background:${color(k)}" aria-hidden="true">${k==='P'?'+':k}</i>`,label=k=>k==='P'?'내 성향에 더하기':NAME[k];
+const items=()=>ALL.filter(k=>S.p[k]).sort((a,b)=>S.w[a]-S.w[b]);
+const chips=(v,on)=>v.map(x=>`<button type="button" data-v="${esc(x)}" aria-pressed="${x===on}">${esc(x)}</button>`).join('');
+const types=on=>K.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===on}">${NAME[k]}</button>`).join('');
+$('rec').innerHTML=K.map(k=>`<div class="r" role="group" aria-label="${NAME[k]}" data-k="${k}"><h2>${badge(k)}<span>${NAME[k]}</span></h2><p class="soft">${SUB[k]}</p><div class="o"></div><label>직접 쓰기<input maxlength="24" autocomplete="off" id="own${k}" placeholder="나에게 맞는 것을 적어 주세요"></label></div>`).join('');
+function paint(){
+for(const k of K){const f=$('rec').querySelector(`[data-k=${k}]`);f.querySelector('.o').innerHTML=chips(R[k].map(x=>x[0]),S.p[k]);const o=$('own'+k);if(o!==document.activeElement)o.value=S.own[k]||''}
+$('ty').innerHTML=types(S.type);
+$('add').innerHTML=S.type?`<p style="margin-top:16px">${GROW[S.type][0]}</p><div class="o">${chips(GROW[S.type][1],S.p.P)}</div>`:'';times()}
+function times(){const L=ALL.filter(k=>S.p[k]);$('tm').innerHTML=L.length?L.map(k=>`<label>${esc(S.p[k])}<select data-k="${k}">${WHEN.map((w,n)=>`<option value="${n}"${S.w[k]===n?' selected':''}>${w}</option>`).join('')}</select></label>`).join(''):'<p>위에서 하나를 고르시면 여기에 나타납니다.</p>'}
+const pick=(k,v,w)=>{if(!v){delete S.p[k];delete S.w[k]}else{S.p[k]=v;S.w[k]=w;$('ms').textContent=''}};
+$('rec').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.closest('.r').dataset.k,v=b.dataset.v;S.own[k]='';pick(k,S.p[k]===v?'':v,R[k].find(x=>x[0]===v)[1]);$('own'+k).value='';paint();$('rec').querySelector(`[data-k=${k}] [data-v="${v}"]`).focus({preventScroll:true})};
+$('rec').oninput=e=>{const k=e.target.id.slice(3),v=e.target.value.trim();S.own[k]=v;pick(k,v,S.w[k]??1);paint()};
+$('ty').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S.type=S.type===k?'':k;pick('P','');me=S.type||me;paint();pp();$('ty').querySelector(`[data-k=${k}]`).focus({preventScroll:true})};
+$('add').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;pick('P',S.p.P===v?'':v,5);paint();[...$('add').querySelectorAll('[data-v]')].find(x=>x.dataset.v===v).focus({preventScroll:true})};
+$('tm').onchange=e=>{S.w[e.target.dataset.k]=+e.target.value};
+$('nick').value=S.nick;$('nick').oninput=e=>{S.nick=e.target.value.trim()};
+const title=()=>S.nick?`${S.nick} 님의 도즈업 루틴`:'나의 도즈업 루틴',date=t=>new Date(t).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+$('done').onclick=()=>{if(!items().length){$('ms').textContent='레시피에서 하나만 먼저 골라 주세요.';return}
+$('ms').textContent='';if(!S.at)S.at=Date.now();for(const k of ALL)if(S.ck[k]&&S.ck[k].v!==S.p[k])delete S.ck[k];save();view();$('mine').scrollIntoView();$('mt').focus({preventScroll:true})};
+function view(){const on=!!S.at;$('make').hidden=on;$('mine').hidden=!on;$('dl').hidden=!on;if(!on)return paint();
+const L=items();$('mt').textContent=title();$('sv').textContent=ok?`${date(S.at)}에 시작했습니다. 이 기기에 저장했으니, 같은 휴대전화로 이 페이지를 다시 열면 그대로 보입니다.`:'이 화면에서는 저장할 수 없습니다. 아래에서 사진으로 간직해 주세요.';
+$('ls').innerHTML=L.map(k=>`<li>${badge(k)}<div><small>${WHEN[S.w[k]]} · ${label(k)}</small><span>${esc(S.p[k])}</span></div></li>`).join('');$('pic').innerHTML='';$('st').textContent='';
+checks()}
+const days=k=>S.ck[k]?.d||[];
+function checks(){const L=items();$('ck').innerHTML=L.map(k=>`<li data-k="${k}"><p>${esc(S.p[k])}</p><div class="d">${[1,2,3,4,5,6,7].map(n=>`<button type="button" data-n="${n}" aria-label="${n}일째" aria-pressed="${days(k).includes(n)}">${n}</button>`).join('')}</div></li>`).join('');
+const any=L.some(k=>days(k).length),hard=L.filter(k=>days(k).length<3);
+$('rv').innerHTML=!any?'<p>잘 맞는 것은 그대로 두고, 어려운 것은 더 작게 줄여 보세요. 표시하신 날을 바탕으로 여기에서 함께 살펴봅니다.</p>':`<ul style="margin-top:14px">${L.map(k=>`<li class="w">${esc(S.p[k])}<br><span class="soft">7일 가운데 ${days(k).length}일</span></li>`).join('')}</ul><p>${hard.length?'사흘보다 적게 한 것이 있다면, 2분 안에 끝나는 크기로 줄이거나 하는 때를 바꿔 보세요. 나에게 맞지 않으면 다른 레시피로 바꾸셔도 좋습니다.':'고르게 잘 이어 오셨습니다. 이대로 한 주 더 해보셔도 좋고, 하나를 더하셔도 좋습니다.'}</p>`}
+$('ck').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const k=b.closest('li').dataset.k,n=+b.dataset.n,d=days(k);S.ck[k]={v:S.p[k],d:d.includes(n)?d.filter(x=>x!==n):[...d,n]};save();checks();$('ck').querySelector(`[data-k=${k}] [data-n="${n}"]`).focus({preventScroll:true})};
+$('ed').onclick=()=>{$('make').hidden=false;$('mine').hidden=true;paint();$('make').scrollIntoView()};
+$('ag').onclick=()=>{S.ck={};S.at=Date.now();save();view();$('as').textContent='새 일주일을 시작했습니다.'};
+$('rm').onclick=e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='정말 지울까요? 한 번 더 누르면 지워집니다';return}
+delete b.dataset.s;b.textContent='내 루틴 지우기';S=blank();try{localStorage.removeItem(KEY)}catch{}$('nick').value='';view();scrollTo(0,0)};
+const text=()=>`${title()}\n${items().map(k=>`${WHEN[S.w[k]]}: ${S.p[k]} (${label(k)})`).join('\n')}\n\n나만의 도즈업 루틴 만들기, 해파밍연구소\nhttps://happaming-lab.github.io/routine/`;
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('st').textContent='복사했습니다. 카카오톡이나 메모장에 붙여 넣어 보세요.'}catch{$('st').textContent='복사되지 않았습니다. 사진으로 간직해 주세요.'}};
+$('shot').onclick=async()=>{const L=items(),F="'Haepaming Sans','Jeju Full','Noto Sans KR',sans-serif",c=document.createElement('canvas'),x=c.getContext('2d'),W=1080;
+const all=title()+L.map(k=>S.p[k]+WHEN[S.w[k]]+label(k)).join('');try{await Promise.all(["'Haepaming Sans'","'Jeju Full'"].map(f=>document.fonts.load('40px '+f,all)))}catch{}
+const wrap=(s,size,max)=>{x.font=`${size}px ${F}`;const o=[];let l='';for(const w of s.split(' ')){let t=l?l+' '+w:w;if(x.measureText(t).width>max&&l){o.push(l);t=w}while(x.measureText(t).width>max){let n=t.length-1;while(x.measureText(t.slice(0,n)).width>max)n--;o.push(t.slice(0,n));t=t.slice(n)}l=t}o.push(l);return o};
+const T=wrap(title(),68,W-160),B=L.map(k=>({k,t:wrap(S.p[k],50,W-380)})),h0=130+T.length*92,H=h0+B.reduce((a,b)=>a+110+b.t.length*68,0)+230;
+c.width=W;c.height=H;x.fillStyle='#1f3a2e';x.fillRect(0,0,W,H);x.fillStyle='#f0c36a';x.font=`68px ${F}`;T.forEach((t,n)=>x.fillText(t,80,150+n*92));
+x.fillStyle='#fff';x.beginPath();x.rect(60,h0,W-120,H-h0-150);x.fill();let y=h0+30;const css=getComputedStyle(document.documentElement);
+for(const {k,t} of B){const h=110+t.length*68;x.fillStyle=css.getPropertyValue(k==='P'?'--hill':'--'+k).trim();x.beginPath();x.arc(150,y+h/2,46,0,7);x.fill();x.fillStyle='#fff';x.font=`50px ${F}`;x.textAlign='center';x.fillText(k==='P'?'+':k,150,y+h/2+18);x.textAlign='left';x.fillStyle='#4a5d53';x.font=`34px ${F}`;x.fillText(`${WHEN[S.w[k]]}, ${label(k)}`,230,y+56);x.fillStyle='#1b3429';x.font=`50px ${F}`;t.forEach((s,n)=>x.fillText(s,230,y+122+n*68));y+=h}
+x.fillStyle='#dfe9e2';x.font=`34px ${F}`;x.fillText('해파밍연구소, 짧게 불행하고 자주 행복하세요',80,H-62);
+const im=new Image();im.alt=title();im.src=c.toDataURL('image/png');$('pic').replaceChildren(im);$('st').textContent='아래 사진을 길게 눌러 저장하시거나, 화면을 캡처해 주세요.';if(!matchMedia('(pointer:coarse)').matches){const a=document.createElement('a');a.href=im.src;a.download='나의 도즈업 루틴.png';a.click();$('st').textContent='사진을 내려받았습니다. 아래 사진을 저장하셔도 됩니다.'}};
+let me=S.type||'D',you=FIT[me][0];
+function pp(){$('pm').innerHTML=types(me);$('py').innerHTML=types(you);const p=PAIR[me+you]||PAIR[you+me];
+$('pc').innerHTML=`<h3>${p[0]}</h3><p class="w" style="margin-top:12px"><span class="soft">함께여서 좋은 점</span><br>${p[1]}</p><p class="w" style="margin:0"><span class="soft">조심하면 좋은 점</span><br>${p[2]}</p><p class="w" style="margin:0"><span class="soft">${NAME[you]} 성향과 잘 지내려면</span><br>${TIP[you]}</p><p class="w" style="margin:0"><span class="soft">오늘 건네 볼 한마디</span><br><span class="say">“${p[3]}”</span></p>`}
+$('pm').onclick=e=>{const b=e.target.closest('button');if(b){me=b.dataset.k;pp();$('pm').querySelector(`[data-k=${me}]`).focus({preventScroll:true})}};
+$('py').onclick=e=>{const b=e.target.closest('button');if(b){you=b.dataset.k;pp();$('py').querySelector(`[data-k=${you}]`).focus({preventScroll:true})}};
+view();pp();
+}</script></body></html>
