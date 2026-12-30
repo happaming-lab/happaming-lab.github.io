@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>네잎클로버 찾기</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/jejugothic.css"><link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/jejumyeongjo.css">
+<style>
+:root{--ink:#1f3a2f;--sun:#f0b94f;--g1:#5f9169;--g2:#3f7350;--g3:#1f3a2f}
+*{box-sizing:border-box;margin:0;font-weight:400}html,body{height:100%}
+body{font:18px/1.6 'Jeju Gothic',sans-serif;color:var(--ink);background:#f6ecd2;overflow:hidden;word-break:keep-all}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:52px;padding:4px 24px 0}
+button:focus-visible,textarea:focus-visible{outline:4px solid #b36a12;outline-offset:3px}
+.go{background:var(--sun);color:var(--ink);font-size:clamp(20px,2vw,30px);min-height:clamp(58px,8vh,84px);padding-inline:clamp(28px,3vw,52px)}
+.go:disabled{opacity:.5;cursor:default}.line{background:#fff;color:var(--ink);border:1.5px solid #1f3a2f55}
+#sky{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header{padding:3vh 5vw 0;text-align:center}h1{font-size:clamp(30px,4.6vw,68px);line-height:1.25}header p{font:clamp(17px,1.7vw,26px)/1.6 'Jeju Myeongjo',serif}
+#field{align-self:end;display:flex;flex-wrap:wrap;gap:0 1vw;padding:0 4vw 1vh;justify-content:center}
+.c{display:grid;justify-items:center;width:var(--w);transform-origin:50% 100%}.sow .c{transform:scale(0)}.sow .c.up{transform:none;transition:transform .38s cubic-bezier(.3,2.1,.5,1)}.sow .c.won{transform:none}.c svg{width:100%;height:auto;overflow:visible;display:block}
+.c .lf{fill:#8cbf8c;stroke:#16301f;stroke-width:3}.c .st{stroke:#8cbf8c;stroke-width:4;fill:none}
+.c span{font-size:clamp(12px,calc(var(--w)*.2),30px);line-height:1.3;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c.last .lf{fill:var(--sun)}.c.last span{visibility:hidden}.c.won{opacity:.28}
+.many .c span{display:none}
+footer{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;padding:1.5vh 4vw 3vh}
+#win{position:fixed;inset:0;display:none;place-items:center;align-content:center;background:#1f3a2f;color:var(--ink);text-align:center;transition:background 1.6s .2s;overflow:hidden;padding:3vh 5vw}
+#win.show{display:grid;animation:in .35s}@keyframes in{from{opacity:0}}
+#big{justify-self:center;width:min(36vh,70vw);height:min(36vh,70vw);overflow:visible}
+#win.four{background:#f9e3ae}#sun{position:absolute;left:50%;top:0;width:min(92vh,150vw);height:min(92vh,150vw);margin-left:calc(min(92vh,150vw)/-2);border-radius:50%;background:radial-gradient(#ffe9a8 0 30%,#f7c65c 68%,#f0b94f);transform:translateY(105vh);transition:transform 2s cubic-bezier(.2,.8,.3,1) .1s}.four #sun{transform:translateY(4vh)}#hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:17vh}#big,#txt{position:relative}#big{transform:translateY(12vh) scale(.2);opacity:0;transition:transform 1.3s cubic-bezier(.3,1.4,.5,1) .5s,opacity .4s .5s}.four #big{transform:none;opacity:1}
+#big .l{transition:transform .9s cubic-bezier(.3,1.4,.5,1);fill:#5f9f6b;stroke:#12261e;stroke-width:3}
+#big .a{transform:rotate(0)}#big .b{transform:rotate(120deg)}#big .d{transform:rotate(240deg)}#big .n{transform:rotate(45deg) scale(0);fill:#3f8a55}
+.four .l{transition-delay:1.3s}.four .a{transform:rotate(-45deg)!important}.four .b{transform:rotate(135deg)!important}.four .d{transform:rotate(225deg)!important}.four .n{transform:rotate(45deg) scale(1)!important;transition-delay:1.5s!important}
+#txt{opacity:0;transform:translateY(20px);transition:.8s 2s}.four #txt{opacity:1;transform:none}
+#txt small{font:clamp(18px,2vw,30px)/1.6 'Jeju Myeongjo',serif}#name{font-size:clamp(36px,7.6vw,122px);line-height:1.2;color:var(--ink);overflow-wrap:anywhere}
+#txt .act{margin-top:3vh;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.p{position:absolute;top:-8vh;animation:fall linear forwards;pointer-events:none}@keyframes fall{to{transform:translate(var(--x),120vh) rotate(var(--r))}}
+dialog{border:0;border-radius:16px;padding:28px;width:min(560px,92vw);margin:auto;color:var(--ink)}dialog::backdrop{background:#1f3a2fb0}dialog h2{font-size:26px}
+textarea{width:100%;height:38vh;margin:12px 0;padding:12px;font:inherit;border:1.5px solid #8aa08f;border-radius:10px;resize:none}
+.f{display:block;margin-top:12px}.f input{display:block;width:100%;height:50px;margin-top:4px;padding:4px 12px 0;font:inherit;border:1.5px solid #8aa08f;border-radius:10px}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.sm{font-size:16px;color:#4b5d53}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.p{display:none}}
+</style></head><body>
+<svg id="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1600" height="900" fill="#f6ecd2"/><path d="M0 300C300 210 560 230 800 280S1300 240 1600 300V900H0Z" fill="#c8d6b9"/><path d="M0 345C400 290 800 350 1100 315S1450 310 1600 335V900H0Z" fill="#5f9169"/><path d="M0 385C400 350 900 410 1600 365V900H0Z" fill="#2b523c"/></svg>
+<main><header><h1>네잎클로버 찾기</h1><p id="sub"></p></header><div id="field"></div><footer><button class="go" id="go">네잎클로버 찾기 시작</button><button class="line" id="ed">이름 넣기</button><button class="line" id="cn">휴대폰과 잇기</button><button class="line" id="cl" hidden>이름 지우기</button></footer></main>
+<div id="win" role="dialog" aria-modal="true" aria-labelledby="name"><div id="sun"></div><svg id="hill" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C400 0 900 80 1600 20V150H0Z" fill="#5f9169"/><path d="M0 95C500 55 1000 120 1600 75V150H0Z" fill="#2b523c"/></svg><svg id="big" viewBox="-110 -110 220 220" aria-hidden="true"><path d="M0 0C5 38 -3 68 8 94" stroke="#1f5a41" stroke-width="7" fill="none"/><g id="ls"></g></svg><div id="txt"><small>행복은 우리 모두에게 있고,<br>오늘의 행운은 이분께 갔습니다</small><p id="name" tabindex="-1"></p><div class="act"><button class="go" id="next">한 분 더 찾기</button><button class="line" id="close">풀밭으로</button></div></div></div>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh">참여한 분들의 이름</h2><p class="sm">한 줄에 한 분씩 적어 주세요. 이름은 이 화면에만 있고, 창을 닫으면 사라집니다.</p><textarea id="ta" aria-labelledby="dh"></textarea><div class="row"><button class="line" id="cx">취소</button><button class="go" id="ok">이 이름으로 하기</button></div></dialog>
+<dialog id="cd" aria-labelledby="ch"><h2 id="ch">휴대폰과 잇기</h2><p class="sm">QR로 들어온 분들이 적은 이름이 저절로 올라옵니다.</p><label class="f">강연 이름(영문, 숫자, -)<input id="ca" maxlength="30" autocomplete="off" placeholder="jeju-0115"></label><label class="f">큰 화면 열쇠<input id="ck" type="password" autocomplete="off"></label><p class="sm" id="ce" role="alert"></p><div class="row"><button class="line" id="cz">취소</button><button class="go" id="co">잇기</button></div></dialog>
+<script>
+const $=i=>document.getElementById(i),H='M0 0C-5 -16 -38 -30 -36 -56C-34 -78 -9 -80 0 -62C9 -80 34 -78 36 -56C38 -30 5 -16 0 0Z',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const leaf=(c,t='')=>`<path class="${c}" d="${H}"${t}/>`;
+$('ls').innerHTML=leaf('l a')+leaf('l b')+leaf('l d')+leaf('l n');
+let N='봄바람 돌담 오름 바다 햇살 감귤 동백 유채 노을 새벽 숲길 억새 파도 구름 달빛 별빛 산들 들꽃 이슬 단비 조약돌 수국 은하수 물결'.split(' '),demo=true,won=new Set,busy=false;
+const pick=n=>{const m=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+function draw(){const n=N.length,r=innerWidth/(innerHeight*.5),cols=Math.max(2,Math.min(n,Math.ceil(Math.sqrt(n*r*1.15))));const rows=Math.ceil(n/cols),f=$('field'),many=n>60;f.className=many?'many':'';
+const w=Math.min(innerWidth*.9/cols-innerWidth*.01,innerHeight*.5/rows/(many?1.1:1.45),150);f.style.setProperty('--w',w+'px');f.style.maxWidth=cols*(w+innerWidth*.01)+innerWidth*.085+'px';f.style.marginInline='auto';f.replaceChildren(...N.map((x,i)=>{const d=document.createElement('div');d.className='c'+(won.has(i)?' won':'');d.innerHTML=`<svg viewBox="-80 -84 160 176"><path class="st" d="M0 0C5 34 -3 60 6 90"/>${[0,118,242].map(a=>leaf('lf',` transform="rotate(${a})"`)).join('')}</svg><span></span>`;d.lastChild.textContent=x;return d}));
+const left=n-won.size;$('sub').textContent=!n?'휴대폰에서 이름을 적으면 여기에 클로버가 돋아납니다.':demo?'지금은 연습용 이름입니다. 「이름 넣기」에서 바꾸세요.':won.size?`${n}분 가운데 ${won.size}분이 찾았습니다.`:`${n}분이 함께합니다. 누가 네잎클로버를 만날까요?`;$('go').disabled=!left;$('go').textContent=left||!n?'네잎클로버 찾기 시작':'모두 찾았습니다';$('next').hidden=!left}
+let ac;const note=(f,t=0,d=.5,g=.12)=>{if(!ac)return;const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+t;o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(g,s+.01);v.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(v).connect(ac.destination);o.start(s);o.stop(s+d)};
+const pop=k=>{if(!ac)return;const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime,f=360+(k%5)*45;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.6,t+.07);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.28,t+.012);v.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.13)};
+function start(){if(busy)return;const L=N.map((_,i)=>i).filter(i=>!won.has(i));if(!L.length)return;busy=true;$('win').className='';$('go').disabled=$('ed').disabled=true;try{ac??=new AudioContext;ac.resume()}catch{}
+const w=L[pick(L.length)],C=[...$('field').children],O=L.filter(i=>i!==w);for(let i=O.length-1;i>0;i--){const j=pick(i+1);[O[i],O[j]]=[O[j],O[i]]}
+$('field').classList.add('sow');$('sub').textContent='이름을 단 세잎클로버가 돋아납니다';void $('field').offsetWidth;const T=calm?0:Math.min(5200,O.length*(O.length<9?620:300));
+O.forEach((i,k)=>setTimeout(()=>{C[i].classList.add('up');if(k%Math.ceil(O.length/40)===0)pop(k)},300+T*(1-(1-k/O.length)**1.6)));
+setTimeout(()=>{$('sub').textContent='마지막 한 송이가 올라옵니다';C[w].classList.add('last','up');note(330,0,.9,.08)},T+1100);setTimeout(()=>show(w),T+2500)}
+function show(w){won.add(w);$('name').textContent='당첨자는 '+N[w]+'!';$('win').className='show';draw();setTimeout(()=>{$('win').classList.add('four');[523,659,784,1047].forEach((f,i)=>note(f,1.5+i*.16,1.4));$('name').focus({preventScroll:true});setTimeout(()=>{busy=false;$('ed').disabled=false},calm?0:2200);if(!calm)for(let i=0;i<46;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','-40 -82 80 84');s.setAttribute('class','p');s.setAttribute('aria-hidden','true');s.innerHTML=`<path d="${H}" fill="${['#fff','#5f9f6b','#fff3cf','#d9807c'][i%4]}"/>`;const z=14+Math.random()*26;s.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;--x:${Math.random()*160-80}px;--r:${Math.random()*720-360}deg;animation-duration:${2.6+Math.random()*2.6}s;animation-delay:${1.9+Math.random()*1.6}s`;s.onanimationend=()=>s.remove();$('win').append(s)}},300)}
+const shut=()=>{if(busy)return;$('win').className='';document.querySelectorAll('.p').forEach(e=>e.remove());$('go').focus()};
+$('go').onclick=start;$('close').onclick=shut;$('next').onclick=()=>{shut();setTimeout(start,350)};addEventListener('keydown',e=>{if(e.key==='Escape'&&$('win').classList.contains('four'))shut()});
+$('ed').onclick=()=>{$('ta').value=demo?'':N.join('\n');$('dlg').showModal();$('ta').focus()};$('cx').onclick=()=>$('dlg').close();
+$('ok').onclick=()=>{const a=$('ta').value.split(/\n/).map(x=>x.trim()).filter(Boolean).slice(0,300);if(a.length){N=a;demo=false;won.clear();draw()}$('dlg').close()};
+addEventListener('resize',()=>busy||draw());draw();
+const API='https://script.google.com/macros/s/AKfycbyOgJOesu_sQa8rr25lQ454Gsc_OGE7iIuEQByb0FTAVPSblOyBQwCYgAH-3NC1FK6Y5w/exec';let AT='',KEY='',live=0;
+const pull=async()=>{const r=await(await fetch(API+'?'+new URLSearchParams({hall:AT,key:KEY}))).json();if(!r.ok)throw 0;return r.names};
+async function tick(id){if(id!==live)return;try{const a=await pull();if(id!==live)return;if(!busy&&!$('win').classList.contains('show')&&a.join('\n')!==(demo?'':N.join('\n'))){const had=[...won].map(i=>N[i]),old=demo?0:N.length;N=a;demo=false;won=new Set(a.map((x,i)=>{const j=had.indexOf(x);return j<0?-1:(had.splice(j,1),i)}).filter(i=>i>=0));draw();if(a.length>old)pop(a.length)}}catch{}setTimeout(()=>tick(id),4000)}
+$('cn').onclick=()=>{$('ce').textContent='';$('cd').showModal();$('ca').focus()};$('cz').onclick=()=>$('cd').close();
+$('co').onclick=async()=>{const h=$('ca').value.trim(),k=$('ck').value.trim();if(!/^[a-z0-9-]{1,30}$/.test(h)||!k){$('ce').textContent='강연 이름은 영문 소문자, 숫자, -로 적고 열쇠도 넣어 주세요.';return}AT=h;KEY=k;$('co').disabled=true;$('ce').textContent='잇는 중입니다';try{await pull();try{ac??=new AudioContext;ac.resume()}catch{}N=[];demo=false;won.clear();draw();$('cl').hidden=false;$('ed').hidden=true;$('cd').close();$('ck').value='';tick(++live)}catch{$('ce').textContent='잇지 못했습니다. 열쇠를 다시 확인해 주세요.'}$('co').disabled=false};
+$('cl').onclick=async()=>{if(busy||!confirm('이 강연의 뽑기 이름을 모두 지울까요?'))return;try{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({k:'clear',hall:AT,key:KEY})})).json();if(!r.ok)throw 0;N=[];won.clear();draw()}catch{alert('지우지 못했습니다. 다시 눌러 주세요.')}};
+</script></body></html>
