@@ -39,6 +39,9 @@ const T=['반나절에 맞춰 줄여 드립니다. 계신 곳으로 찾아갈 �
 const val=q=>{const e=f.querySelector(`[name=${q}]:checked`);return e?+e.value:-1},txt=q=>f.querySelector(`[name=${q}]:checked`).nextSibling.textContent;
 const card=p=>document.querySelector(`.cards a[href="${p}/"]`).closest('li');
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;return e};
+/* 고른 것을 이름과 연락처 없이 선생님 시트로 보냅니다. 보내지 못해도 화면은 그대로 움직입니다 */
+const API='https://script.google.com/macros/s/AKfycbyOgJOesu_sQa8rr25lQ454Gsc_OGE7iIuEQByb0FTAVPSblOyBQwCYgAH-3NC1FK6Y5w/exec',sent=new Set;
+const send=o=>{const b=JSON.stringify({k:'w',...o});if(location.hostname!=='happaming-lab.github.io'||sent.has(b))return;sent.add(b);fetch(API,{method:'POST',body:b,keepalive:true}).catch(()=>{})};
 f.addEventListener('submit',e=>{e.preventDefault();const miss=Q.findIndex(q=>val(q)<0);
 if(miss>=0){$('ms').textContent=`${miss+1}번 질문을 골라 주세요.`;f.querySelector(`[name=${Q[miss]}]`).focus();return}
 if(!/[1-9]/.test($('mn').value)){$('ms').textContent='참가인원을 숫자로 적어 주세요.';$('mn').focus();return}
@@ -46,8 +49,8 @@ $('ms').textContent='';const sc=P.map((p,i)=>[S.g[val('g')][i]+S.w[val('w')][i]+
 r.replaceChildren(el('p','pre','이런 워크숍을 추천합니다'),el('h3','',name),el('p','',c.querySelector('.fit+p').textContent),c.querySelector('.faces').cloneNode(true),el('p','',c.querySelector('.nm').textContent),el('p','cn','구성 멤버는 일정에 따라 변경될 수 있습니다.'));
 const ul=el('ul');[...WHY[p],T[val('t')]].forEach(s=>ul.append(el('li','',s)));
 const n=$('mn').value.trim(),m=[`모임: ${txt('g')}`,`바라는 것: ${txt('w')}`,`분위기: ${txt('m')}`,`시간: ${txt('t')}`].concat(`참가인원: ${/^\d+$/.test(n)?n+'명':n}`).join('\n');
-const act=el('div','act'),a=el('a','b','이 워크숍으로 문의하기'),b=el('a','b line','일정 보기');a.href='../?p='+encodeURIComponent(name)+'&m='+encodeURIComponent(m)+'#contact';b.href=p+'/';act.append(a,b);
+const act=el('div','act'),a=el('a','b','이 워크숍으로 문의하기'),b=el('a','b line','일정 보기');a.href='../?p='+encodeURIComponent(name)+'&m='+encodeURIComponent(m)+'#contact';b.href=p+'/';act.append(a,b);const log={g:txt('g'),w:txt('w'),m:txt('m'),t:txt('t'),n:parseInt(n.replace(/\D*(\d[\d,]*).*/,'$1').replace(/,/g,''),10),p:name};send({did:'추천',...log});a.onclick=()=>send({did:'문의',...log});b.onclick=()=>send({did:'일정 보기',...log});
 const o=sc[1][2],on=card(o).querySelector('h3').textContent,al=el('p','also','함께 살펴보시면 좋은 프로그램: '),oa=el('a','',on);oa.href=o+'/';al.append(oa);
 const re=el('button','re','다시 고르기');re.type='button';re.onclick=()=>{f.reset();r.hidden=true;$('match').scrollIntoView()};
 r.append(ul,act,al,re);r.hidden=false;r.focus({preventScroll:true});r.scrollIntoView({block:'start'})});
-}</script></body></html>
+}</script><script src="/visit.js?v=1" defer></script></body></html>
