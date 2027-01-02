@@ -1,5 +1,5 @@
 """유튜브 채널의 재생목록을 읽어 videos.json을 만듭니다. 읽지 못하면 예전 목록을 그대로 둡니다."""
-import json, re, sys, urllib.request
+import json, re, sys, time, urllib.request
 
 CHANNEL = 'https://www.youtube.com/channel/UCh7sRUok7fbbHP2RL6AZHIw'  # @해파밍
 LIMIT = 6
@@ -24,9 +24,16 @@ def walk(o):
 
 def items(url):
     """페이지에 나온 영상이나 재생목록을 순서대로 [(id, 제목)]"""
-    html = urllib.request.urlopen(urllib.request.Request(url, headers=HEAD), timeout=30).read().decode()
-    m = re.search(r'var ytInitialData = (\{.*?\});</script>', html, re.S)
-    if not m:
+    for wait in (15, 45, 0):  # 유튜브가 가끔 빈 쪽을 주므로 잠시 뒤 다시 봅니다
+        try:
+            html = urllib.request.urlopen(urllib.request.Request(url, headers=HEAD), timeout=30).read().decode()
+            m = re.search(r'var ytInitialData = (\{.*?\});</script>', html, re.S)
+        except OSError:
+            m = None
+        if m:
+            break
+        time.sleep(wait)
+    else:
         raise RuntimeError('목록을 찾지 못함: ' + url)
     out = {}
     for o in walk(json.loads(m.group(1))):
