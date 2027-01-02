@@ -55,7 +55,7 @@ input,select{display:block;width:100%;min-height:50px;margin-top:4px;padding:12p
 </div>
 
 <div id="mine" hidden>
-<section class="sec deep"><div class="in"><h2 id="mt" tabindex="-1"></h2><p class="soft" id="sv"></p><div class="act"><button class="b sun" id="ln">카카오톡으로 나에게 보내기</button></div><p class="small soft">‘나와의 채팅’에 보내 두시면, QR을 다시 찍지 않아도 링크만 눌러 내 루틴을 그대로 여실 수 있습니다.</p><p role="status" class="small" id="ls1"></p><ul class="card" id="ls"></ul><div class="act"><button class="b line" id="lc">내 루틴 링크 복사하기</button><button class="b line" id="shot">사진으로 저장하기</button></div><div class="act" style="grid-template-columns:1fr 1fr;margin-top:10px"><button class="b line" id="cp">글로 복사하기</button><button class="b line" id="ed">레시피 고치기</button></div><p role="status" class="small" id="st"></p><div id="pic"></div></div></section>
+<section class="sec deep"><div class="in"><h2 id="mt" tabindex="-1"></h2><p class="soft" id="sv"></p><div class="act"><button class="b sun" id="ln">카카오톡으로 나에게 보내기</button></div><p class="small soft">‘나와의 채팅’에 보내 두시면, QR을 다시 찍지 않아도 링크만 눌러 내 루틴을 그대로 여실 수 있습니다.</p><p role="status" class="small" id="ls1"></p><ul class="card" id="ls"></ul><div class="act"><button class="b line" id="lc">내 루틴 링크 복사하기</button><button class="b line" id="shot">사진으로 저장하기</button><button class="b line" id="ed">레시피 고치기</button></div><p role="status" class="small" id="st"></p><div id="pic"></div></div></section>
 <section class="sec leaf"><div class="in"><h2>일주일만 해보세요</h2><p>해본 날을 눌러 주세요. 빠진 날은 실패한 날이 아니라 쉬어 간 날입니다.</p><ul class="k" id="ck"></ul></div></section>
 <section class="sec"><div class="in"><h2>일주일 뒤, 다시 살펴보기</h2><div id="rv"></div><div class="act"><button class="b" id="ag">같은 루틴으로 새 일주일 시작하기</button></div><p role="status" class="small" id="as"></p></div></section>
 </div>
@@ -119,8 +119,6 @@ $('ed').onclick=()=>{$('make').hidden=false;$('mine').hidden=true;paint();$('mak
 $('ag').onclick=()=>{S.ck={};S.at=Date.now();save();view();$('as').textContent='새 일주일을 시작했습니다.'};
 $('rm').onclick=e=>{const b=e.target;if(!b.dataset.s){b.dataset.s=1;b.textContent='정말 지울까요? 한 번 더 누르면 지워집니다';return}
 delete b.dataset.s;b.textContent='내 루틴 지우기';S=blank();try{localStorage.removeItem(KEY)}catch{}$('nick').value='';view();scrollTo(0,0)};
-const text=()=>`${title()}\n${items().map(k=>`${WHEN[S.w[k]]}: ${S.p[k]} (${label(k)})`).join('\n')}\n\n나만의 도즈업 루틴 만들기, 해파밍연구소\nhttps://happaming-lab.github.io/routine/`;
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('st').textContent='복사했습니다. 카카오톡이나 메모장에 붙여 넣어 보세요.'}catch{$('st').textContent='복사되지 않았습니다. 사진으로 간직해 주세요.'}};
 $('shot').onclick=async()=>{const L=items(),F="'Haepaming Sans','Jeju Full','Noto Sans KR',sans-serif",c=document.createElement('canvas'),x=c.getContext('2d'),W=1080;
 const all=title()+L.map(k=>S.p[k]+WHEN[S.w[k]]+label(k)).join('');try{await Promise.all(["'Haepaming Sans'","'Jeju Full'"].map(f=>document.fonts.load('40px '+f,all)))}catch{}
 const wrap=(s,size,max)=>{x.font=`${size}px ${F}`;const o=[];let l='';for(const w of s.split(' ')){let t=l?l+' '+w:w;if(x.measureText(t).width>max&&l){o.push(l);t=w}while(x.measureText(t).width>max){let n=t.length-1;while(x.measureText(t.slice(0,n)).width>max)n--;o.push(t.slice(0,n));t=t.slice(n)}l=t}o.push(l);return o};
