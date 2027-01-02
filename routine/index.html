@@ -40,6 +40,7 @@ input,select{display:block;width:100%;min-height:50px;margin-top:4px;padding:12p
 .tx{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
 #pic img{display:block;width:100%;margin-top:16px;border-radius:12px;border:1px solid var(--line)}
 .w{border-top:1px solid var(--line);padding:14px 0}.say{font-size:21px;line-height:1.5;color:var(--hill)}
+input.on{border-color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep);background:var(--leaf)}.ok p{margin-top:8px;font-size:15px;line-height:1.6}.ok .tx{color:var(--deep)}
 @media(max-width:360px){.c{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><div class="in"><a class="logo" href="#top"><img src="img/logo.webp" alt="">해파밍연구소</a></div></header>
@@ -51,7 +52,7 @@ input,select{display:block;width:100%;min-height:50px;margin-top:4px;padding:12p
 <div id="make" hidden>
 <section class="sec" style="padding-top:14px"><div class="in"><div id="rec"></div><p class="small soft" style="margin-top:16px">네 가지를 다 고르지 않으셔도 됩니다. 하나만 골라도 충분합니다.</p></div></section>
 <section class="sec leaf"><div class="in"><h2>내 성향에 하나 더하기</h2><p>행복호르몬 테스트에서 높게 나온 성향을 골라 주세요. 그 성향에 더하면 좋은 습관을 알려드립니다.</p><div class="c" id="ty"></div><div id="add"></div><p><a href="#test">아직 모르신다면, 24문항 테스트 해보기</a></p></div></section>
-<section class="sec"><div class="in"><h2>언제 하면 좋을까요?</h2><p class="soft">늘 하던 일 바로 뒤에 붙이면 잊지 않고 하기 쉽습니다.</p><div id="tm"></div><label>별명 (쓰지 않으셔도 됩니다)<input id="nick" maxlength="12" autocomplete="off"></label><div class="act"><button class="b" id="done">내 루틴 완성하고 저장하기</button></div><p class="small soft">완성하시면 이 휴대전화에 저절로 저장됩니다.</p><p role="status" id="ms"></p></div></section>
+<section class="sec" id="when"><div class="in"><h2>언제 하면 좋을까요?</h2><p class="soft">늘 하던 일 바로 뒤에 붙이면 잊지 않고 하기 쉽습니다.</p><div id="tm"></div><label>별명 (쓰지 않으셔도 됩니다)<input id="nick" maxlength="12" autocomplete="off"></label><div class="act"><button class="b" id="done">내 루틴 완성하고 저장하기</button></div><p class="small soft">완성하시면 이 휴대전화에 저절로 저장됩니다.</p><p role="status" id="ms"></p></div></section>
 </div>
 
 <div id="mine" hidden>
@@ -90,14 +91,15 @@ const color=k=>k==='P'?'var(--hill)':`var(--${k})`,badge=k=>`<i class="i" style=
 const items=()=>ALL.filter(k=>S.p[k]).sort((a,b)=>S.w[a]-S.w[b]);
 const chips=(v,on)=>v.map(x=>`<button type="button" data-v="${esc(x)}" aria-pressed="${x===on}">${esc(x)}</button>`).join('');
 const types=on=>K.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===on}">${NAME[k]}</button>`).join('');
-$('rec').innerHTML=K.map(k=>`<div class="r" role="group" aria-label="${NAME[k]}" data-k="${k}"><h2>${badge(k)}<span>${NAME[k]}</span></h2><p class="soft">${SUB[k]}</p><div class="o"></div><label>직접 쓰기<input maxlength="24" autocomplete="off" id="own${k}" placeholder="나에게 맞는 것을 적어 주세요"></label></div>`).join('');
+$('rec').innerHTML=K.map(k=>`<div class="r" role="group" aria-label="${NAME[k]}" data-k="${k}"><h2>${badge(k)}<span>${NAME[k]}</span></h2><p class="soft">${SUB[k]}</p><div class="o"></div><label>직접 쓰기<input maxlength="24" autocomplete="off" id="own${k}" enterkeyhint="done" placeholder="나에게 맞는 것을 적어 주세요"></label><div class="ok" role="status"></div></div>`).join('');
 function paint(){
-for(const k of K){const f=$('rec').querySelector(`[data-k=${k}]`);f.querySelector('.o').innerHTML=chips(R[k].map(x=>x[0]),S.p[k]);const o=$('own'+k);if(o!==document.activeElement)o.value=S.own[k]||''}
+for(const k of K){const f=$('rec').querySelector(`[data-k=${k}]`);f.querySelector('.o').innerHTML=chips(R[k].map(x=>x[0]),S.p[k]);const o=$('own'+k);if(o!==document.activeElement)o.value=S.own[k]||'';const g=!!S.own[k],m=f.querySelector('.ok');o.classList.toggle('on',g);if(g!==!!m.firstChild)m.innerHTML=g?'<p>적으신 것을 골랐습니다. 다른 레시피도 고르신 뒤, 아래에서 완성하시면 저장됩니다.</p><button type="button" class="tx">완성하고 저장하러 가기</button>':''}
 $('ty').innerHTML=types(S.type);
 $('add').innerHTML=S.type?`<p style="margin-top:16px">${GROW[S.type][0]}</p><div class="o">${chips(GROW[S.type][1],S.p.P)}</div>`:'';times()}
 function times(){const L=ALL.filter(k=>S.p[k]);$('tm').innerHTML=L.length?L.map(k=>`<label>${esc(S.p[k])}<select data-k="${k}">${WHEN.map((w,n)=>`<option value="${n}"${S.w[k]===n?' selected':''}>${w}</option>`).join('')}</select></label>`).join(''):'<p>위에서 하나를 고르시면 여기에 나타납니다.</p>'}
 const pick=(k,v,w)=>{if(!v){delete S.p[k];delete S.w[k]}else{S.p[k]=v;S.w[k]=w;$('ms').textContent=''}};
-$('rec').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.closest('.r').dataset.k,v=b.dataset.v;S.own[k]='';pick(k,S.p[k]===v?'':v,R[k].find(x=>x[0]===v)[1]);$('own'+k).value='';paint();$('rec').querySelector(`[data-k=${k}] [data-v="${v}"]`).focus({preventScroll:true})};
+$('rec').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur?.()};
+$('rec').onclick=e=>{if(e.target.closest('.ok .tx')){$('when').scrollIntoView();return}const b=e.target.closest('[data-v]');if(!b)return;const k=b.closest('.r').dataset.k,v=b.dataset.v;S.own[k]='';pick(k,S.p[k]===v?'':v,R[k].find(x=>x[0]===v)[1]);$('own'+k).value='';paint();$('rec').querySelector(`[data-k=${k}] [data-v="${v}"]`).focus({preventScroll:true})};
 $('rec').oninput=e=>{const k=e.target.id.slice(3),v=e.target.value.trim();S.own[k]=v;pick(k,v,S.w[k]??1);paint()};
 $('ty').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;S.type=S.type===k?'':k;pick('P','');me=S.type||me;paint();pp();$('ty').querySelector(`[data-k=${k}]`).focus({preventScroll:true})};
 $('add').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;pick('P',S.p.P===v?'':v,5);paint();[...$('add').querySelectorAll('[data-v]')].find(x=>x.dataset.v===v).focus({preventScroll:true})};
