@@ -46,14 +46,16 @@ input,select{display:block;width:100%;min-height:50px;margin-top:4px;padding:12p
 <main>
 <div class="hero"><div class="in"><h1>나만의 도즈업 루틴 만들기</h1><p>네 가지 레시피에서 마음 가는 것을 하나씩 고르시면, 내일 아침부터 해볼 수 있는 나만의 순서가 됩니다.</p></div></div>
 
+<section class="sec" id="got" style="padding-bottom:10px" hidden><div class="in"><h2 id="gt"></h2><p class="soft" id="gp"></p><div class="act" id="ga"><button class="b" id="gy">링크의 루틴으로 바꾸기</button><button class="b line" id="gn">이 기기의 루틴 그대로 두기</button></div></div></section>
+
 <div id="make" hidden>
 <section class="sec" style="padding-top:14px"><div class="in"><div id="rec"></div><p class="small soft" style="margin-top:16px">네 가지를 다 고르지 않으셔도 됩니다. 하나만 골라도 충분합니다.</p></div></section>
 <section class="sec leaf"><div class="in"><h2>내 성향에 하나 더하기</h2><p>행복호르몬 테스트에서 높게 나온 성향을 골라 주세요. 그 성향에 더하면 좋은 습관을 알려드립니다.</p><div class="c" id="ty"></div><div id="add"></div><p><a href="#test">아직 모르신다면, 24문항 테스트 해보기</a></p></div></section>
-<section class="sec"><div class="in"><h2>언제 하면 좋을까요?</h2><p class="soft">늘 하던 일 바로 뒤에 붙이면 잊지 않고 하기 쉽습니다.</p><div id="tm"></div><label>별명 (쓰지 않으셔도 됩니다)<input id="nick" maxlength="12" autocomplete="off"></label><div class="act"><button class="b" id="done">내 루틴 완성하기</button></div><p role="status" id="ms"></p></div></section>
+<section class="sec"><div class="in"><h2>언제 하면 좋을까요?</h2><p class="soft">늘 하던 일 바로 뒤에 붙이면 잊지 않고 하기 쉽습니다.</p><div id="tm"></div><label>별명 (쓰지 않으셔도 됩니다)<input id="nick" maxlength="12" autocomplete="off"></label><div class="act"><button class="b" id="done">내 루틴 완성하고 저장하기</button></div><p class="small soft">완성하시면 이 휴대전화에 저절로 저장됩니다.</p><p role="status" id="ms"></p></div></section>
 </div>
 
 <div id="mine" hidden>
-<section class="sec deep"><div class="in"><h2 id="mt" tabindex="-1"></h2><p class="soft" id="sv"></p><ul class="card" id="ls"></ul><div class="act"><button class="b sun" id="shot">사진으로 간직하기</button><button class="b line" id="cp">글로 복사하기</button><button class="b line" id="ed">레시피 고치기</button></div><p role="status" class="small" id="st"></p><div id="pic"></div></div></section>
+<section class="sec deep"><div class="in"><h2 id="mt" tabindex="-1"></h2><p class="soft" id="sv"></p><div class="act"><button class="b sun" id="ln">카카오톡으로 나에게 보내기</button></div><p class="small soft">‘나와의 채팅’에 보내 두시면, QR을 다시 찍지 않아도 링크만 눌러 내 루틴을 그대로 여실 수 있습니다.</p><p role="status" class="small" id="ls1"></p><ul class="card" id="ls"></ul><div class="act"><button class="b line" id="lc">내 루틴 링크 복사하기</button><button class="b line" id="shot">사진으로 저장하기</button></div><div class="act" style="grid-template-columns:1fr 1fr;margin-top:10px"><button class="b line" id="cp">글로 복사하기</button><button class="b line" id="ed">레시피 고치기</button></div><p role="status" class="small" id="st"></p><div id="pic"></div></div></section>
 <section class="sec leaf"><div class="in"><h2>일주일만 해보세요</h2><p>해본 날을 눌러 주세요. 빠진 날은 실패한 날이 아니라 쉬어 간 날입니다.</p><ul class="k" id="ck"></ul></div></section>
 <section class="sec"><div class="in"><h2>일주일 뒤, 다시 살펴보기</h2><div id="rv"></div><div class="act"><button class="b" id="ag">같은 루틴으로 새 일주일 시작하기</button></div><p role="status" class="small" id="as"></p></div></section>
 </div>
@@ -61,11 +63,11 @@ input,select{display:block;width:100%;min-height:50px;margin-top:4px;padding:12p
 <section class="sec leaf" id="pair"><div class="in"><h2>유형끼리 잘 지내는 법</h2><p>나와 떠오르는 그 사람의 성향을 골라 보세요.</p><p style="margin-top:16px">나</p><div class="c" id="pm" style="margin-top:4px"></div><p style="margin-top:14px">그 사람</p><div class="c" id="py" style="margin-top:4px"></div><div class="card" id="pc" role="status"></div><p class="small soft" style="margin-top:14px">재미로 보는 궁합이며, 연구로 검증된 것은 아닙니다.</p></div></section>
 
 <section class="sec deep"><div class="in"><h2>써 보시니 어떠셨나요?</h2><p class="soft">해보신 이야기를 들려주시면 큰 힘이 됩니다. 도즈업 루틴을 담은 새 책도 준비하고 있습니다.</p><div class="act"><a class="b sun" href="#contact">해파밍연구소에 이야기 전하기</a><a class="b line" href="#books">책으로 만나는 행복 실천</a><a class="b line" href="#test">행복호르몬 테스트 해보기</a></div></div></section>
-<section class="sec" style="padding:26px 0 34px"><div class="in small soft"><p>만드신 루틴은 이 기기의 이 브라우저에만 저장되며, 해파밍연구소도 볼 수 없습니다. 인터넷 기록을 지우면 사라지니 사진으로도 남겨 두세요.</p><p>지병이 있거나 약을 드신다면 격한 운동을 시작하기 전에 의사나 약사와 상의하시고, 가슴 통증이나 심한 숨참이 있으면 바로 멈추세요. 이 내용은 교육용이며 진단과 치료를 대신하지 않습니다. 마음이 위급할 때는 자살예방 상담전화 109로 연락하세요.</p><p id="dl"><button class="tx" id="rm">내 루틴 지우기</button></p></div></section>
+<section class="sec" style="padding:26px 0 34px"><div class="in small soft"><p>만드신 루틴은 이 기기의 이 브라우저에만 저장되며, 해파밍연구소도 볼 수 없습니다. 인터넷 기록을 지우면 사라지니 링크나 사진으로도 남겨 두세요. 내 루틴 링크에는 고르신 내용과 별명이 들어 있어, 링크를 받은 분은 그 내용을 볼 수 있습니다.</p><p>지병이 있거나 약을 드신다면 격한 운동을 시작하기 전에 의사나 약사와 상의하시고, 가슴 통증이나 심한 숨참이 있으면 바로 멈추세요. 이 내용은 교육용이며 진단과 치료를 대신하지 않습니다. 마음이 위급할 때는 자살예방 상담전화 109로 연락하세요.</p><p id="dl"><button class="tx" id="rm">내 루틴 지우기</button></p></div></section>
 </main>
 <script src="quiz.js"></script>
 <script>{
-// 고른 내용은 localStorage에만 둔다. 밖으로 보내지 않는다
+// 고른 내용은 localStorage와 내 루틴 링크의 # 뒤에만 둔다. # 뒤는 서버로 가지 않는다
 const $=i=>document.getElementById(i),KEY='haepaming-routine',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const WHEN=['일어나자마자','씻고 나서','아침 먹을 때','집을 나설 때','일터에 도착해서','저녁에'];
 const SUB={D:'해내고 싶은 마음',O:'믿고 기대는 마음',S:'편안하고 든든한 마음',E:'시원하게 풀리는 마음'};
@@ -74,10 +76,15 @@ D:[['일어나서 바로 씻기',0],['오늘 할 일 하나 적기',1],['작은 
 O:[['가족 꼭 안아 주기',1],['아침 함께 먹기',2],['고맙다고 말하기',3],['마음을 담은 전화 한 통',4]],
 S:[['아침 햇빛 보며 걷기',3],['푸른 채소 꼭꼭 씹어 먹기',2],['나만의 시간과 공간에서 10분간 여유 갖기',0],['어제의 나를 칭찬하기',1]],
 E:[['크게 한 번 웃기',1],['숨이 찰 만큼 힘차게 걷기',3],['노래 한 곡에 몸 풀기',1],['계단으로 올라가기',4]]};
-const ALL=[...K,'P'],blank=()=>({p:{},w:{},own:{},type:'',nick:'',at:0,ck:{}});
+const ALL=[...K,'P'],blank=()=>({p:{},w:{},own:{},type:'',nick:'',at:0,ck:{},id:'',u:0});
 let ok=true,S=blank();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.p&&v.w)S={...S,...v}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));ok=true}catch{ok=false}};
+const save=()=>{S.u=Date.now();S.id=S.id||S.u.toString(36)+Math.random().toString(36).slice(2,6);keep()},keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));ok=true}catch{ok=false}};
+// 링크 읽기: 모르는 값은 버린다
+const pack=()=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([S.id,S.u,S.at,S.type,S.nick,items().map(k=>[k,S.p[k],S.w[k],days(k).join('')])])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unpack=h=>{const [id,u,at,type,nick,L]=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))),o=blank();
+for(const [k,v,w,d] of L)if(ALL.includes(k)&&v){o.p[k]=String(v).slice(0,40);o.w[k]=WHEN[w]?+w:1;if(K.includes(k)&&!R[k].some(x=>x[0]===o.p[k]))o.own[k]=o.p[k];if(d)o.ck[k]={v:o.p[k],d:[...new Set(String(d).match(/[1-7]/g))].map(Number)}}
+if(!Object.keys(o.p).length||!(at>0))throw 0;return{...o,id:String(id).slice(0,20),u:+u||0,at:+at,type:K.includes(type)?type:'',nick:String(nick).slice(0,12)}};
 const q=new URLSearchParams(location.search).get('t');if(K.includes(q)&&!S.at)S.type=q;
 const color=k=>k==='P'?'var(--hill)':`var(--${k})`,badge=k=>`<i class="i" style="background:${color(k)}" aria-hidden="true">${k==='P'?'+':k}</i>`,label=k=>k==='P'?'내 성향에 더하기':NAME[k];
 const items=()=>ALL.filter(k=>S.p[k]).sort((a,b)=>S.w[a]-S.w[b]);
@@ -100,8 +107,8 @@ const title=()=>S.nick?`${S.nick} 님의 도즈업 루틴`:'나의 도즈업 루
 $('done').onclick=()=>{if(!items().length){$('ms').textContent='레시피에서 하나만 먼저 골라 주세요.';return}
 $('ms').textContent='';if(!S.at)S.at=Date.now();for(const k of ALL)if(S.ck[k]&&S.ck[k].v!==S.p[k])delete S.ck[k];save();view();$('mine').scrollIntoView();$('mt').focus({preventScroll:true})};
 function view(){const on=!!S.at;$('make').hidden=on;$('mine').hidden=!on;$('dl').hidden=!on;if(!on)return paint();
-const L=items();$('mt').textContent=title();$('sv').textContent=ok?`${date(S.at)}에 시작했습니다. 이 기기에 저장했으니, 같은 휴대전화로 이 페이지를 다시 열면 그대로 보입니다.`:'이 화면에서는 저장할 수 없습니다. 아래에서 사진으로 간직해 주세요.';
-$('ls').innerHTML=L.map(k=>`<li>${badge(k)}<div><small>${WHEN[S.w[k]]} · ${label(k)}</small><span>${esc(S.p[k])}</span></div></li>`).join('');$('pic').innerHTML='';$('st').textContent='';
+const L=items();$('mt').textContent=title();$('sv').textContent=ok?`${date(S.at)}에 시작했고, 이 기기에 저장했습니다.`:'이 화면에서는 저장할 수 없습니다. 아래 단추로 나에게 보내 두세요.';
+$('ls').innerHTML=L.map(k=>`<li>${badge(k)}<div><small>${WHEN[S.w[k]]} · ${label(k)}</small><span>${esc(S.p[k])}</span></div></li>`).join('');$('pic').innerHTML='';$('st').textContent=$('ls1').textContent='';
 checks()}
 const days=k=>S.ck[k]?.d||[];
 function checks(){const L=items();$('ck').innerHTML=L.map(k=>`<li data-k="${k}"><p>${esc(S.p[k])}</p><div class="d">${[1,2,3,4,5,6,7].map(n=>`<button type="button" data-n="${n}" aria-label="${n}일째" aria-pressed="${days(k).includes(n)}">${n}</button>`).join('')}</div></li>`).join('');
@@ -117,12 +124,26 @@ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('st'
 $('shot').onclick=async()=>{const L=items(),F="'Haepaming Sans','Jeju Full','Noto Sans KR',sans-serif",c=document.createElement('canvas'),x=c.getContext('2d'),W=1080;
 const all=title()+L.map(k=>S.p[k]+WHEN[S.w[k]]+label(k)).join('');try{await Promise.all(["'Haepaming Sans'","'Jeju Full'"].map(f=>document.fonts.load('40px '+f,all)))}catch{}
 const wrap=(s,size,max)=>{x.font=`${size}px ${F}`;const o=[];let l='';for(const w of s.split(' ')){let t=l?l+' '+w:w;if(x.measureText(t).width>max&&l){o.push(l);t=w}while(x.measureText(t).width>max){let n=t.length-1;while(x.measureText(t.slice(0,n)).width>max)n--;o.push(t.slice(0,n));t=t.slice(n)}l=t}o.push(l);return o};
-const T=wrap(title(),68,W-160),B=L.map(k=>({k,t:wrap(S.p[k],50,W-380)})),h0=130+T.length*92,H=h0+B.reduce((a,b)=>a+110+b.t.length*68,0)+230;
+const T=wrap(title(),68,W-160),B=L.map(k=>({k,t:wrap(S.p[k],50,W-380)})),h0=130+T.length*92,H=h0+B.reduce((a,b)=>a+110+b.t.length*68,0)+360;
 c.width=W;c.height=H;x.fillStyle='#1f3a2e';x.fillRect(0,0,W,H);x.fillStyle='#f0c36a';x.font=`68px ${F}`;T.forEach((t,n)=>x.fillText(t,80,150+n*92));
-x.fillStyle='#fff';x.beginPath();x.rect(60,h0,W-120,H-h0-150);x.fill();let y=h0+30;const css=getComputedStyle(document.documentElement);
+x.fillStyle='#fff';x.beginPath();x.rect(60,h0,W-120,H-h0-280);x.fill();let y=h0+30;const css=getComputedStyle(document.documentElement);
 for(const {k,t} of B){const h=110+t.length*68;x.fillStyle=css.getPropertyValue(k==='P'?'--hill':'--'+k).trim();x.beginPath();x.arc(150,y+h/2,46,0,7);x.fill();x.fillStyle='#fff';x.font=`50px ${F}`;x.textAlign='center';x.fillText(k==='P'?'+':k,150,y+h/2+18);x.textAlign='left';x.fillStyle='#4a5d53';x.font=`34px ${F}`;x.fillText(`${WHEN[S.w[k]]}, ${label(k)}`,230,y+56);x.fillStyle='#1b3429';x.font=`50px ${F}`;t.forEach((s,n)=>x.fillText(s,230,y+122+n*68));y+=h}
-x.fillStyle='#dfe9e2';x.font=`34px ${F}`;x.fillText('해파밍연구소, 짧게 불행하고 자주 행복하세요',80,H-62);
+x.fillStyle='#dfe9e2';x.font=`34px ${F}`;x.fillText('내 루틴 다시 만드는 곳',80,H-182);x.fillStyle='#f0c36a';x.fillText('happaming-lab.github.io/routine',80,H-126);x.fillStyle='#dfe9e2';x.fillText('해파밍연구소, 짧게 불행하고 자주 행복하세요',80,H-62);
+const qr=new Image();qr.src='img/routine-qr.png';try{await qr.decode();x.imageSmoothingEnabled=false;x.drawImage(qr,W-60-200,H-246,200,200)}catch{}
 const im=new Image();im.alt=title();im.src=c.toDataURL('image/png');$('pic').replaceChildren(im);$('st').textContent='아래 사진을 길게 눌러 저장하시거나, 화면을 캡처해 주세요.';if(!matchMedia('(pointer:coarse)').matches){const a=document.createElement('a');a.href=im.src;a.download='나의 도즈업 루틴.png';a.click();$('st').textContent='사진을 내려받았습니다. 아래 사진을 저장하셔도 됩니다.'}};
+const mine=()=>{if(!S.id)save();return'https://happaming-lab.github.io/routine/#r='+pack()};
+const copy=async m=>{$('st').textContent=$('ls1').textContent='';try{await navigator.clipboard.writeText(title()+'\n'+mine());m.textContent='링크를 복사했습니다. 카카오톡 ‘나와의 채팅’을 열어 붙여 넣어 두세요.'}catch{m.textContent='링크를 복사하지 못했습니다. 아래에서 사진으로 저장해 주세요.'}};
+$('lc').onclick=()=>copy($('st'));
+$('ln').onclick=async()=>{const m=$('ls1');if(navigator.share)try{await navigator.share({title:title(),url:mine()});m.textContent='보내신 링크를 누르면 내 루틴이 열립니다. 해본 날 표시나 레시피가 바뀌면 다시 한 번 보내 두세요.';return}catch(e){if(e.name==='AbortError')return}
+copy(m)};
+const tell=(t,p,ask)=>{$('gt').textContent=t;$('gp').textContent=p;$('ga').hidden=!ask;$('got').hidden=false};
+if(location.hash.startsWith('#r='))try{const g=unpack(location.hash.slice(3));
+if(!S.at||S.id===g.id){if(!S.at||g.u>S.u){S=g;keep()}}
+else{const L=ALL.filter(k=>g.p[k]).map(k=>g.p[k]).join(', ');tell('이 기기에 다른 루틴이 있습니다','링크에 담긴 루틴은 ‘'+L+'’입니다. 어느 것으로 이어 가시겠어요?',true);
+$('gy').onclick=()=>{S=g;keep();location.reload()};$('gn').onclick=()=>{history.replaceState(null,'',location.pathname);$('got').hidden=true}}
+}catch{tell('링크를 읽지 못했습니다','링크가 중간에 잘린 것 같습니다. 보내 두신 링크를 처음부터 끝까지 다시 눌러 주세요.')}
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#r='))location.reload()});
+$('nick').value=S.nick;
 let me=S.type||'D',you=FIT[me][0];
 function pp(){$('pm').innerHTML=types(me);$('py').innerHTML=types(you);const p=PAIR[me+you]||PAIR[you+me];
 $('pc').innerHTML=`<h3>${p[0]}</h3><p class="w" style="margin-top:12px"><span class="soft">함께여서 좋은 점</span><br>${p[1]}</p><p class="w" style="margin:0"><span class="soft">조심하면 좋은 점</span><br>${p[2]}</p><p class="w" style="margin:0"><span class="soft">${NAME[you]} 성향과 잘 지내려면</span><br>${TIP[you]}</p><p class="w" style="margin:0"><span class="soft">오늘 건네 볼 한마디</span><br><span class="say">“${p[3]}”</span></p>`}
